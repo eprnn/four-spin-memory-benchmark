@@ -4,6 +4,15 @@ Verification code for *Star and Triangle Pairing Readouts for a Four-Spin Decohe
 
 Two ways of measuring pairs of spins agree on every valid encoded input. They give different upper bounds on the score of a classical device that measures its input and prepares a replacement state. When the measured pairs form a triangle, the optimal score is 75%. When all three pairs share a spin (a star), it is approximately 78.10%. These are theoretical bounds. The example trial counts are synthetic.
 
+## Manuscript and release files
+
+- [Preprint PDF](four-spin-memory-benchmark.pdf)
+- [Editable LaTeX source and figure archive](four-spin-memory-source.zip)
+- [Reproduction package with an offline verification entry point](four-spin-memory-reproduction.zip)
+- [SHA-256 manifest](SHA256SUMS)
+
+The November 2026 paper release includes the same v1.1.0 numerical and Lean implementations referenced by the manuscript.
+
 ## Reproduce the main result
 
 Use Python 3 with NumPy. From the repository root:
