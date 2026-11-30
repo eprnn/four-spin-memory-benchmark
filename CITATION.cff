@@ -1,0 +1,18 @@
+cff-version: 1.2.0
+message: "Please cite this archived manuscript edition."
+title: "Star and Triangle Pairing Readouts for a Four-Spin Decoherence-Free Memory Benchmark"
+authors:
+  - family-names: Pirinen
+    given-names: Erno
+version: "1.2.1"
+date-released: "2026-11-30"
+url: "https://github.com/eprnn/four-spin-memory-benchmark/releases/tag/v1.2.1"
+preferred-citation:
+  type: unpublished
+  title: "Star and Triangle Pairing Readouts for a Four-Spin Decoherence-Free Memory Benchmark"
+  authors:
+    - family-names: Pirinen
+      given-names: Erno
+  version: "1.2.1"
+  year: 2026
+  url: "https://github.com/eprnn/four-spin-memory-benchmark/releases/tag/v1.2.1"

@@ -1,0 +1,634 @@
+\documentclass[a4paper,11pt]{article}
+\usepackage{graphicx,booktabs,microtype}
+\usepackage[section]{placeins}
+\usepackage{research-paper}
+\hypersetup{pdftitle={Star and Triangle Pairing Readouts for a Four-Spin Decoherence-Free Memory Benchmark},
+  pdfauthor={Erno Pirinen},
+  pdfsubject={Single-copy quantum memory verification with four-spin singlet readout},
+  bookmarksopen=true,bookmarksopenlevel=1}
+
+\newtheorem{theorem}{Theorem}
+\newtheorem{proposition}{Proposition}
+\newtheorem{corollary}{Corollary}
+\theoremstyle{remark}
+\newtheorem{remark}{Remark}
+
+\newcommand{\Tr}{\operatorname{Tr}}
+\newcommand{\id}{\mathbf{1}}
+\newcommand{\calH}{\mathcal{H}}
+\newcommand{\calE}{\mathcal{E}}
+\newcommand{\calB}{\mathcal{B}}
+\newcommand{\calD}{\mathcal{D}}
+\newcommand{\calW}{\mathcal{W}}
+\newcommand{\Prb}{\mathbb{P}}
+\newcommand{\vvec}[1]{\boldsymbol{#1}}
+
+\begin{document}
+\ResearchTitle{Star and Triangle Pairing Readouts for a Four-Spin Decoherence-Free Memory Benchmark}{}{Erno Pirinen}{30 November 2026}
+
+\begin{abstract}
+A four-spin singlet encodes a qubit that can be read without a shared spatial reference frame. We test its transmission by preparing one of six states and measuring one pair for a singlet. Two receivers that agree on all encoded states can give different scores when a classical device sends a replacement outside the code. We classify all eight fixed pair choices and obtain sharp single-copy measure-and-prepare ceilings: $1/2+(1+\sqrt{33})/24\simeq78.10\%$ when the three pairs form a star and exactly $75\%$ when they form a triangle. A triangle admits a qubit decoder that preserves the balanced score of every channel, including pooled early-heralded trials, even though no decoder reproduces all three raw measurement probabilities. For a fixed star the same trials give a second witness using the mean singlet rate. Full-space detector error bounds and a proposed square-plaquette readout quantify what a calibrated implementation would require.
+\end{abstract}
+
+\section{Introduction and Benchmark Setup}\label{sec:intro}
+
+A quantum memory benchmark certifies that a channel preserves nonclassical coherence rather than merely measuring its input and preparing a replacement state from the classical outcome~\cite{fuchs,rosset}. When source and receiver lack a shared spatial reference frame, a standard single-qubit test can fail even for a noiseless channel, motivating encodings in decoherence-free subspaces invariant under collective rotations~\cite{bartlett_prl,bartlett_rmp,boileau,bourennane}. Testing such an encoding with realistic physical detectors introduces a well-known vulnerability: a physical detector acts on a larger Hilbert space than the logical code, and states outside the code can inflate an unvalidated score above the ideal logical ceiling unless the reduction from physical to logical measurements is explicitly justified~\cite{beaudry,moroder}.
+
+The wiring can change the verdict even with ideal detectors. Figure~\ref{fig:wiring} shows two receivers that differ in only one measured pair. A $77\%$ population score exceeds the ideal triangle's $75\%$ classical limit but is attainable by a star measure-and-prepare device with ceiling $78.10\%$. For a synthetic triangle run with $1540$ matches in $2000$ trials, the one-sided classical tail bound is about $0.020$ with ideal detectors and $0.154$ with a mean detector-error allowance of one percentage point (Section~\ref{sec:plaquette}). No hardware trial enters that comparison.
+
+\begin{figure}[!htb]
+  \centering
+  \includegraphics[width=0.90\linewidth]{wiring.pdf}
+  \caption{Changing one measured pair turns a star into a triangle. The receivers share pairs $12$ (solid) and $13$ (dashed). For the third setting (dash-dotted), the star measures $14$ and the triangle measures $23$, leaving site $4$ unused. The labels give the sharp classical ceilings over all four-spin outputs.}
+  \label{fig:wiring}
+\end{figure}
+
+\emph{The source signal states on the code space and the receiver's physical POVM effects as operators on the full sixteen-dimensional spin space are trusted, whereas the output spin sector is untrusted. The device commits its output and any acceptance flag before receiving either classical preparation label (axis or sign). Scores pool all accepted trials.} This differs from measurement-device-independent memory verification~\cite{rosset}, which removes detector-leakage loopholes by construction by trusting only quantum inputs, at the price of requiring trusted quantum state preparations at the receiving end rather than a single binary pair readout.
+
+\begin{samepage}
+Consider four named spin-$\tfrac{1}{2}$ sites $\{1,2,3,4\}$ with full Hilbert space $\calH_{16} = (\mathbb{C}^2)^{\otimes 4}$. Writing $\vvec{s}_i = \tfrac{1}{2}\vvec{\sigma}_i$ for the spin operator on site $i$ and $S_{ij}$ for the unitary swap of sites $i$ and $j$, the identity $\vvec{s}_i \cdot \vvec{s}_j = \tfrac{1}{2}S_{ij} - \tfrac{1}{4}\id_{16}$ yields
+\begin{equation}
+  J^2 = \Bigl(\sum_{i=1}^4 \vvec{s}_i\Bigr)^2
+      = 4\cdot\frac{3}{4}\id_{16} + 2\sum_{1\le i<j\le 4}\Bigl(\frac{1}{2}S_{ij} - \frac{1}{4}\id_{16}\Bigr)
+      = \sum_{1\le i<j\le 4} S_{ij}. \label{eq:Jsq}
+\end{equation}
+\end{samepage}
+The operator $J^2$ has eigenvalues $j(j+1)\in\{0,2,6\}$ corresponding to total spin $j=0,1,2$, with projectors $P_0,P_1,P_2$ of ranks $2,9,5$, respectively. The two-dimensional total-spin-zero code space $\calH_0 = \ker(J^2)$ is fixed pointwise by all collective rotations $U^{\otimes 4}$ ($U\in\mathrm{SU}(2)$) and is spanned by the three pairwise-singlet product states defined by Boileau \emph{et al.}~\cite[Eq.~(2)]{boileau}, corresponding to the three partitions of $\{1,2,3,4\}$ into complementary pairs:
+\begin{equation}
+  \mathcal{P}_1 = 12\mid 34, \qquad
+  \mathcal{P}_2 = 13\mid 24, \qquad
+  \mathcal{P}_3 = 14\mid 23. \label{eq:partitions}
+\end{equation}
+Migda{\l} and Banaszek~\cite[Secs.~II--III]{migdal} described the three pairings and their orthogonal partners in this code. Their proposed optical measurement distinguishes each pair of logical eigenstates using complementary singlet/triplet readouts, even after losing one photon. For their three-state cryptographic source, they explicitly warned that an intercepted output could leave the code and conjectured that specific checks would detect the attack. Here the source samples all six eigenstates uniformly and we optimize the classical score with one pair read out per trial.
+
+Let $V_0:\mathbb{C}^2\to\calH_{16}$ be an isometric embedding onto $\calH_0$ ($V_0^\dagger V_0 = \id_2$, $V_0 V_0^\dagger = P_0$). For any unordered pair $e = ij$, the physical singlet projector is $Q_e = (\id_{16} - S_e)/2$, with binary signed observable $2Q_e - \id_{16} = -S_e$. Within $\calH_0$, complementary pairs in the same partition act identically: $V_0^\dagger (-S_{e}) V_0 = V_0^\dagger (-S_{\bar{e}}) V_0$ for $\mathcal{P}_a = e\mid\bar{e}$. Denote the resulting logical signed observables by
+\begin{equation}
+  L_a = V_0^\dagger (-S_e) V_0 = \vvec{n}_a \cdot \vvec{\sigma}, \qquad a\in\{1,2,3\}, \label{eq:logical_obs}
+\end{equation}
+where $\vvec{n}_1,\vvec{n}_2,\vvec{n}_3 \in \mathbb{R}^3$ are coplanar unit Bloch vectors separated by $120^\circ$:
+\begin{equation}
+  \vvec{n}_a \cdot \vvec{n}_b = \frac{3}{2}\delta_{ab} - \frac{1}{2}, \qquad
+  \sum_{a=1}^3 \vvec{n}_a = \vvec{0}, \qquad
+  \frac{1}{3}\sum_{a=1}^3 \vvec{n}_a \vvec{n}_a^\top = \frac{1}{2}\Pi_{\mathrm{plane}}. \label{eq:trine_geom}
+\end{equation}
+The benchmark source chooses $(a,s)\in\{1,2,3\}\times\{+1,-1\}$ uniformly at random and prepares the single logical code state $\rho_{a,s} = (\id_2 + s L_a)/2$, embedded as $V_0 \rho_{a,s} V_0^\dagger \in \calD(\calH_0)$. Equivalently, $\rho_{a,+}$ is the singlet product state on partition $\mathcal{P}_a$ and $\rho_{a,-}$ is its unique orthogonal partner in $\calH_0$. Each trial delivers one copy of the encoded state to the tested channel $\calE:\calB(\mathbb{C}^2)\to\calB(\calH_{16})$ while keeping $(a,s)$ hidden from $\calE$. At verification, the receiver performs a binary measurement $\{M_a,\id_{16}-M_a\}$ for partition $a$, awarding a match on outcome $M_a$ when $s=+1$ and on $\id_{16}-M_a$ when $s=-1$. Writing $O_a = 2M_a - \id_{16}$, the match probability for a trace-preserving channel $\calE$ is
+\begin{equation}
+  F(\calE) = \frac{1}{6}\sum_{a=1}^3 \sum_{s\in\{\pm 1\}} \Tr\!\left[\calE(\rho_{a,s})\,\frac{\id_{16} + s O_a}{2}\right]
+           = \frac{1}{2} + \frac{1}{12}\sum_{a=1}^3 \Tr\!\left[\calE(L_a)\,O_a\right]. \label{eq:score_def}
+\end{equation}
+A faithful identity wire $\calE(\rho)=V_0\rho V_0^\dagger$ achieves $F=1$.
+
+A classical (measure-and-prepare, or entanglement-breaking) replacement measures the single incoming logical qubit with a positive operator-valued measure (POVM) $\{E_x\}$ and outputs a four-spin state $\sigma_x \in \calD(\calH_{16})$ conditioned only on the classical outcome $x$: $\calE_{\mathrm{EB}}(\rho) = \sum_x \Tr(E_x \rho)\sigma_x$. Writing each nonzero POVM element as $E_x = \lambda_x (\id_2 + \vvec{m}_x \cdot \vvec{\sigma})$ with $\lambda_x = \tfrac{1}{2}\Tr(E_x) > 0$, $\sum_x \lambda_x = 1$, $\sum_x\lambda_x\vvec{m}_x=0$, and $\|\vvec{m}_x\| \le 1$, we have $\Tr(E_x L_a) = 2\lambda_x (\vvec{m}_x \cdot \vvec{n}_a)$ and hence
+\begin{equation}
+  F(\calE_{\mathrm{EB}}) = \sum_x \lambda_x \left(\frac{1}{2} + \frac{1}{6}\Tr\!\left[\sigma_x\,G(\vvec{m}_x)\right]\right), \qquad
+  G(\vvec{m}) := \sum_{a=1}^3 (\vvec{m}\cdot\vvec{n}_a)\,O_a. \label{eq:eb_cond}
+\end{equation}
+Optimizing the replacement state for each individual outcome gives an upper bound. Only the projection of $\vvec m$ onto the trine plane enters $G$, so its maximal eigenvalue can be optimized on the planar unit circle:
+\begin{equation}
+  F_{\mathrm{EB}} \le \frac{1}{2} + \frac{1}{6}\max_{\|\vvec{m}_\parallel\|= 1} \lambda_{\max}\!\bigl(G(\vvec{m}_\parallel)\bigr). \label{eq:eb_ceiling_general}
+\end{equation}
+Equality requires a complete input POVM supported on maximizing directions. We exhibit such measurements for both wiring classes below.
+
+
+If the receiver restricts outputs to $\calH_0$ (for example by projecting onto $P_0$, which commutes with every $S_e$), then $O_a = L_a$ and $G(\vvec{m}) = \bigl(\sum_a (\vvec{m}\cdot\vvec{n}_a)\vvec{n}_a\bigr)\cdot\vvec{\sigma} = \tfrac{3}{2}\vvec{m}_\parallel \cdot \vvec{\sigma}$ by~\eqref{eq:trine_geom}. Its largest eigenvalue is $\tfrac{3}{2}\|\vvec{m}_\parallel\| \le \tfrac{3}{2}$, giving the logical measure-and-prepare ceiling
+\begin{equation}
+  F_{\mathrm{EB}}^{\mathrm{log}} = \frac{1}{2} + \frac{1}{6}\cdot\frac{3}{2} = \frac{3}{4}, \label{eq:fuchs_sasaki}
+\end{equation}
+in agreement with Fuchs and Sasaki's accessible-fidelity bound for real symmetric planar qubit ensembles~\cite[Eq.~(91)]{fuchs}. Two structural requirements frame what follows:
+\begin{enumerate}
+  \item \emph{All three partitions are needed.} Using only two partitions (say $\mathcal{P}_1,\mathcal{P}_2$) replaces $\tfrac{1}{3}\sum_{a=1}^3 \vvec{n}_a\vvec{n}_a^\top$ by $\tfrac{1}{2}(\vvec{n}_1\vvec{n}_1^\top + \vvec{n}_2\vvec{n}_2^\top)$, whose nonzero eigenvalues are $1/4$ and $3/4$, raising the logical ceiling to $\tfrac{1}{2} + \tfrac{1}{2}\cdot\tfrac{3}{4} = 7/8 = 87.5\%$.
+  \item \emph{Site labels remain necessary.} Although the test is invariant under collective spatial rotations, averaging uniformly over all $24$ site permutations $S_4$ depolarizes every logical operator on $\calH_0$ to $\tfrac{1}{2}\Tr(\cdot)P_0$. This follows by averaging on the irreducible two-dimensional permutation representation and is checked on all four logical matrix units in the ancillary code. Thus the receiver requires no shared spatial compass, but it must know which physical sites correspond to the named partition.
+\end{enumerate}
+
+Earlier work gives the pair measurements, the resulting output regions and the logical accessible-fidelity ceiling. For the triangle, Johnson and Viola~\cite[Theorem~III.1]{johnson_viola} give the compatible three-qubit swap expectations $v_{ij}$, whose singlet probabilities are $(1-v_{ij})/2$. Tracing out the spectator spin or averaging collective rotations preserves the three probabilities. For the star, the cloning analysis of \'Cwikli\'{n}ski, Horodecki, and Studzi\'{n}ski~\cite[Sec.~V]{cwiklinski} yields the corresponding region of central-spin pair probabilities. Collective rotation averaging preserves these probabilities and makes the hub maximally mixed, as required in the cloning formulation. Their preprint swap matrices~\cite[Eqs.~(43)--(44) of arXiv v4]{cwiklinski} give $\lambda_{\max}(-S_{12}+(S_{13}+S_{14})/2)=(1+\sqrt{33})/4$ at the trine direction $(1,-1/2,-1/2)$.
+
+The operational question is which scores a complete classical strategy can attain when the receiver omits $P_0$ validation and acts on the full sixteen-dimensional output space. We prove the upper bounds and construct attaining measurements for both wiring classes. We then construct a balanced-score decoder for triangle receivers and a separate same-trial singlet-rate witness for stars.
+
+\section{Star and Triangle Classification of All Eight Fixed Wirings}\label{sec:classification}
+
+For each partition $\mathcal{P}_a \in \{12\mid 34,\,13\mid 24,\,14\mid 23\}$, a deterministic single-pair receiver chooses one of its two complementary edges $e_a \in \mathcal{P}_a$ and measures $M_a = Q_{e_a} = (\id_{16} - S_{e_a})/2$, so $O_a = -S_{e_a}$. There are $2^3 = 8$ such fixed wirings.
+
+\begin{theorem}[Star--triangle dichotomy]\label{thm:dichotomy}
+Every deterministic single-pair wiring $(e_1,e_2,e_3) \in \mathcal{P}_1\times\mathcal{P}_2\times\mathcal{P}_3$ forms either a \emph{star} (all three edges share a hub site; four wirings) or a \emph{triangle} (the three edges lie on three sites and leave the fourth untouched; four wirings). On the full sixteen-dimensional output space $\calH_{16}$, the sharp measure-and-prepare ceilings are:
+\begin{enumerate}
+  \item For every star wiring,
+  \begin{equation}
+    F_{\mathrm{EB}}^{\mathrm{star}} = \alpha := \frac{1}{2} + \frac{1+\sqrt{33}}{24} \approx 0.78102344. \label{eq:star_ceiling}
+  \end{equation}
+  \item For every triangle wiring,
+  \begin{equation}
+    F_{\mathrm{EB}}^{\mathrm{tri}} = \frac{3}{4} = 0.75. \label{eq:tri_ceiling}
+  \end{equation}
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+Edges from distinct partitions intersect. Three such edges share a hub or form a triangle. There are four choices of hub or omitted site. Site permutations preserve the score and the set of measure-and-prepare channels, so one wiring per class suffices (Figure~\ref{fig:wiring}).
+
+\begin{samepage}
+\emph{Part 1 (Star).} We specialize the four-spin swap spectrum of Ref.~\cite[Sec.~V]{cwiklinski} to the benchmark score. Take $e_1=12$, $e_2=13$, $e_3=14$. For any unit vector $\vvec{m}$ in the trine plane at angle $\theta$ from $\vvec{n}_1$, write $c_a = \vvec{m}\cdot\vvec{n}_a = \cos(\theta + 2\pi(a-1)/3)$ for $a=1,2,3$. These satisfy
+\begin{equation}
+  c_1 + c_2 + c_3 = 0, \qquad c_1^2 + c_2^2 + c_3^2 = \frac{3}{2}, \qquad 4c_1 c_2 c_3 = \cos(3\theta). \label{eq:trig}
+\end{equation}
+\end{samepage}
+The operator $G_{\mathrm{star}}(\vvec{m}) = -c_1 S_{12} - c_2 S_{13} - c_3 S_{14}$ commutes with the collective spin generators $\vvec{J} = \sum_{i=1}^4 \vvec{s}_i$, so it acts identically across all $2j+1$ magnetic sublevels of each total-spin-$j$ irreducible representation. On $\calH_0$ ($j=0$), $G_{\mathrm{star}}(\vvec{m})$ reduces to $\tfrac{3}{2}\vvec{m}\cdot\vvec{\sigma}$ with eigenvalues $\pm 3/2$ (ceiling $3/4$). The remaining spin sectors ($j=2$, multiplicity $1$; $j=1$, multiplicity $3$) are completely represented inside the four-dimensional single-excitation subspace $\mathcal{V}_1 = \mathrm{span}\{|1000\rangle,|0100\rangle,|0010\rangle,|0001\rangle\}$. Using $c_1+c_2+c_3=0$, direct evaluation on this ordered basis gives the signed star matrix
+\begin{equation}
+  G_{\mathrm{star}}(\vvec{m})\big|_{\mathcal{V}_1} =
+  \begin{pmatrix}
+    0 & -c_1 & -c_2 & -c_3 \\
+    -c_1 & c_1 & 0 & 0 \\
+    -c_2 & 0 & c_2 & 0 \\
+    -c_3 & 0 & 0 & c_3
+  \end{pmatrix}. \label{eq:star_mat}
+\end{equation}
+The totally symmetric $j=2$ vector $(1,1,1,1)^\top$ is a zero eigenvector (giving $j=2$ ceiling $1/2$). Expanding $\det(\lambda \id_4 - G_{\mathrm{star}}|_{\mathcal{V}_1})$ along the first row and simplifying via~\eqref{eq:trig} (noting $\sum_{a<b}c_a c_b = -\tfrac{1}{2}\sum_a c_a^2 = -\tfrac{3}{4}$ and $\sum_a c_a^3 = 3c_1 c_2 c_3$) yields the exact characteristic polynomial
+\begin{equation}
+  \det\!\bigl(\lambda \id_4 - G_{\mathrm{star}}(\vvec{m})\big|_{\mathcal{V}_1}\bigr)
+  = \lambda\Bigl(\lambda^3 - \frac{9}{4}\lambda - 4c_1 c_2 c_3\Bigr)
+  = \lambda\Bigl(\lambda^3 - \frac{9}{4}\lambda - \cos(3\theta)\Bigr). \label{eq:star_cubic}
+\end{equation}
+For $\lambda>\sqrt{3}/2$, the function $f(\lambda)=\lambda^3-\tfrac{9}{4}\lambda$ has positive derivative. Since $f(\sqrt{3}/2)=-3\sqrt{3}/4<-1$ and $f(\lambda)\to\infty$, the equation $f(\lambda)=\cos(3\theta)$ has exactly one root above $\sqrt{3}/2$ for every $\cos(3\theta)\in[-1,1]$. This largest root increases with $\cos(3\theta)$, with its maximum at $\cos(3\theta)=1$. At $\cos(3\theta)=1$, i.e., $(c_1,c_2,c_3)=(1,-\tfrac{1}{2},-\tfrac{1}{2})$ up to permutation, the cubic factors as $(\lambda+\tfrac{1}{2})(\lambda^2-\tfrac{1}{2}\lambda-2)=0$, with roots $-\tfrac{1}{2}$ and $(1\pm\sqrt{33})/4$. Since $(1+\sqrt{33})/4 \approx 1.68614066 > 3/2 > 0$, inserting this global maximum into~\eqref{eq:eb_ceiling_general} gives $F_{\mathrm{EB}}^{\mathrm{star}} = \tfrac{1}{2} + (1+\sqrt{33})/24$. The three maximizing directions are precisely the three ``yes'' signal directions $\vvec{n}_1,\vvec{n}_2,\vvec{n}_3$; they define the valid three-outcome POVM $E_a = \tfrac{2}{3}\rho_{a,+}$ ($\sum_{a=1}^3 E_a = \id_2$), and outputting on result $a$ the maximal $j=1$ eigenstate of $G_{\mathrm{star}}(\vvec{n}_a)$ attains $\alpha$ exactly.
+
+\emph{Part 2 (Triangle).} Take $e_1=12$, $e_2=13$, $e_3=23$, which act trivially on site $4$. On the first three spins, the total spin squared satisfies $J_{123}^2 = \tfrac{3}{4}\id_{16} + S_{12} + S_{13} + S_{23}$, decomposing $\calH_{123} = (\mathbb{C}^2_{\mathrm{mult}}\otimes \mathbb{C}^2_{J_{123}=1/2}) \oplus \mathbb{C}^4_{J_{123}=3/2}$, or on four spins $\calH_{16} = \calH_{1/2}^{(123)} \oplus \calH_{3/2}^{(123)}$ with $\dim \calH_{1/2}^{(123)} = \dim \calH_{3/2}^{(123)} = 8$. On the symmetric sector $\calH_{3/2}^{(123)}$ ($S_{12}+S_{13}+S_{23}=3$), every pair swap is $+\id$, so $-S_{e_a} = -\id$ and therefore
+\begin{equation}
+  G_{\mathrm{tri}}(\vvec{m})\big|_{\calH_{3/2}^{(123)}} = -\Bigl(\sum_{a=1}^3 c_a\Bigr)\id = 0. \label{eq:tri_sym}
+\end{equation}
+On the $J_{123}=1/2$ sector $\calH_{1/2}^{(123)}$ ($S_{12}+S_{13}+S_{23}=0$), as shown explicitly by Tabia and Englert~\cite[Eqs.~(5) and~(11)]{tabia}, the three pair-singlet projectors $W_i = Q_{jk}$ act purely on the two-dimensional multiplicity qubit tensored with the identity on the spin-$1/2$ magnetic degree of freedom (and here also on site $4$); equivalently, $(-S_{e_a})^2 = \id$ and $\{-S_{e_a},-S_{e_b}\}=-\id$ for $a\ne b$, giving the exact logical trine representation $-S_{e_a}|_{\calH_{1/2}^{(123)}} \cong L_a \otimes \id_4$. Hence $G_{\mathrm{tri}}(\vvec{m})|_{\calH_{1/2}^{(123)}} \cong (\tfrac{3}{2}\vvec{m}_\parallel \cdot \vvec{\sigma})\otimes \id_4$, whose eigenvalues are $\pm\tfrac{3}{2}\|\vvec{m}_\parallel\|$. Thus $\max_{\|\vvec{m}_\parallel\|=1}\lambda_{\max}(G_{\mathrm{tri}}(\vvec{m}_\parallel)) = 3/2$ globally on $\calH_{16}$, yielding $F_{\mathrm{EB}}^{\mathrm{tri}} = 3/4$. Equality is attained by measuring any in-plane logical axis and sending the observed eigenstate encoded in $\calH_0$.
+\end{proof}
+
+Tracing out site $4$ from our three positive code states gives the mixed three-spin signal states of Tabia and Englert. Our ensemble also includes their logical antipodes. There, the authors explicitly discard the unpopulated $J_{123}=3/2$ sector and employ a three-outcome POVM $\tfrac{2}{3}(\id - W_j)$ for key distribution rather than an announced-setting binary test. Theorem~\ref{thm:dichotomy} adds the explicit treatment of an untrusted device that can populate $\calH_{3/2}^{(123)}$ (or $j=1,2$), and classifies all eight deterministic wirings. The earlier swap spectrum of Ref.~\cite{cwiklinski} gives the star excess $\alpha>3/4$ when specialized to this score.
+
+Three further consequences follow directly from Theorem~\ref{thm:dichotomy}:
+\begin{itemize}
+  \item \emph{Excitation counting does not block the star loophole.} Because $G_{\mathrm{star}}(\vvec{m})$ commutes with $J_z$, the optimal $j=1$ replacement eigenstates can be chosen in the $m_J=0$ (two-up, two-down) subspace, matching the exact bare excitation count of every valid $\calH_0$ state. By contrast, a genuine four-spin $P_0$ validator rejects every output of the optimal star attack, giving zero matches per attempted trial and zero acceptance; a conditional match rate is then undefined.
+  \item \emph{Single-site erasure tolerance.} For every encoded state, invariance of $\calH_0$ under all collective $\mathrm{SU}(2)$ rotations forces the reduced state of any single site $i$ to be $\id_2/2$, so the remaining three sites preserve the entire logical qubit. This is the four-spin case of the single-particle loss result of Migda{\l} and Banaszek~\cite{migdal}; the intact three sites supply exactly the three edges of a triangle.
+  \item \emph{Randomized complementary-pair receiver.} If a receiver has access to all six pairs, privately flipping a fair coin on each trial after the output is committed to decide which pair $e_a$ or $\bar{e}_a$ of partition $\mathcal{P}_a$ to measure yields the effective physical signed observables
+  \begin{equation}
+    B_a = -\frac{S_{e_a} + S_{\bar{e}_a}}{2}, \qquad a\in\{1,2,3\}, \label{eq:comp_pair_obs}
+  \end{equation}
+  while still executing only one pair measurement per trial.
+\end{itemize}
+
+\begin{proposition}[Triangle mixture and complementary-pair spectrum]\label{prop:mixture}
+Choosing uniformly among the four fixed triangles independently of the input reproduces the binary measurement $\{(\id_{16}+B_a)/2,\,(\id_{16}-B_a)/2\}$ of the randomized complementary-pair receiver for every setting $a\in\{1,2,3\}$. Moreover, writing $A_a = -B_a = \tfrac{1}{2}(S_{e_a}+S_{\bar{e}_a})$, the restrictions $A_a^{(1)} := P_1 A_a P_1$ are three mutually orthogonal rank-$3$ projectors summing to $P_1$. Consequently, the per-sector measure-and-prepare ceilings of the complementary-pair receiver are $(3/4,\,2/3,\,1/2)$ on $j=(0,1,2)$, giving exact global ceiling $3/4$ on $\calH_{16}$.
+\end{proposition}
+
+\begin{proof}
+Each of the six edges of the complete graph $K_4$ belongs to exactly two of the four $3$-site triangles, so averaging the four triangle observables for partition $\mathcal{P}_a$ places weight $1/2$ on $e_a$ and weight $1/2$ on $\bar{e}_a$, reproducing $B_a$. On $\calH_0$, $B_a|_{j=0} = L_a$ (ceiling $3/4$). On $\calH_2$, every swap is $+\id$, so $B_a|_{j=2} = -\id_5$, giving $G(\vvec{m})|_{j=2} = -(\sum_a c_a)\id_5 = 0$ (ceiling $1/2$). On the three-dimensional sum-zero subspace of $\mathcal{V}_1$ (the $j=1$ multiplicity space), the operator $\tfrac{1}{2}(S_{12}+S_{34})$ acts on a vector $(x_1,x_2,x_3,x_4)$ with $\sum_i x_i = 0$ by mapping it to $\tfrac{1}{2}(x_1+x_2,x_1+x_2,x_3+x_4,x_3+x_4) = \tfrac{x_1+x_2}{2}(1,1,-1,-1)$, which is the orthogonal rank-$1$ projector onto the line $\mathrm{span}\{(1,1,-1,-1)\}$. The three partitions produce the three mutually orthogonal lines $\mathrm{span}\{(1,1,-1,-1)\}$, $\mathrm{span}\{(1,-1,1,-1)\}$, and $\mathrm{span}\{(1,-1,-1,1)\}$, which span the entire sum-zero subspace. Tensoring with the three magnetic sublevels of $j=1$ proves that $A_1^{(1)},A_2^{(1)},A_3^{(1)}$ are mutually orthogonal rank-$3$ projectors with $A_1^{(1)}+A_2^{(1)}+A_3^{(1)}=P_1$. Thus $G(\vvec{m})|_{j=1} = -\sum_{a=1}^3 c_a A_a^{(1)}$ has eigenvalues $\{-c_1,-c_2,-c_3\}$, each bounded above by $1$, yielding spin-$1$ upper bound $\tfrac{1}{2} + \tfrac{1}{6}=\tfrac{2}{3}$. The complete POVM $E_a=\tfrac{2}{3}\rho_{a,-}$ attains it by sending a state in the range of $A_a^{(1)}$ on outcome $a$.
+\end{proof}
+
+Notice that a publicly fixed triangle already restores the exact $75\%$ ceiling with no secret coin flip; the single-trial outcome equivalence between a uniform mixture of triangles and the complementary-pair receiver holds per trial, whereas sampling a single triangle once and reusing it across trials could introduce cross-trial correlations.
+
+\section{Exact Balanced-Score Decoder Without Raw Squashing}\label{sec:decoder}
+
+In optical quantum verification, one standard approach to bounding physical detectors is a \emph{squashing map}~\cite{beaudry,moroder}: a completely positive trace-preserving (CPTP) channel $D:\calB(\calH_{\mathrm{phys}})\to\calB(\calH_{\mathrm{log}})$ whose adjoint maps every ideal logical POVM element to the corresponding physical POVM element, reproducing all raw outcome probabilities identically. When full squashing fails, task-specific reductions (such as flag-state or operational squashing models) are used instead~\cite{gittsovich,li_lutkenhaus,nahar}. Our four-spin receivers provide a clean finite-dimensional instance where raw squashing is impossible, yet an explicit lossless CPTP decoder preserves the exact benchmark score for \emph{every} physical channel and unhinted early-heralding filter.
+
+\begin{proposition}[Impossibility of raw-statistics squashing]\label{prop:no_squash}
+Neither the randomized complementary-pair receiver $\{B_a\}$ nor any fixed triangle receiver $\{-S_{e_a}\}$ admits a linear map $D:\calB(\calH_{16})\to\calB(\mathbb{C}^2)$ satisfying $D^*(L_a) = O_a$ for all $a\in\{1,2,3\}$.
+\end{proposition}
+
+\begin{proof}
+On $\mathbb{C}^2$, $\sum_{a=1}^3 L_a = 0$ (equivalently $\sum_{a=1}^3 (\id_2+L_a)/2 = \tfrac{3}{2}\id_2$). By contrast, by~\eqref{eq:Jsq}, the complementary-pair observables sum to
+\begin{equation}
+  \sum_{a=1}^3 B_a = -\frac{1}{2}\sum_{1\le i<j\le 4} S_{ij} = -\frac{1}{2}J^2 = -P_1 - 3P_2 \ne 0
+\end{equation}
+(so the raw singlet effects sum to $\tfrac{3}{2}\id_{16} - \tfrac{1}{4}J^2$, taking values $3/2,1,0$ on $j=0,1,2$). Similarly, for the triangle $\{12,13,23\}$, $\sum_{a=1}^3 (-S_{e_a}) = -3P_{\calH_{3/2}^{(123)}} \ne 0$. Any linear adjoint $D^*$ must send $0 = \sum_a L_a$ to $0$, a contradiction.
+\end{proof}
+
+Despite Proposition~\ref{prop:no_squash}, the mismatch between $D^*(L_a)$ and $O_a$ can be forced into a single setting-independent offset operator $C$ that cancels identically in the balanced benchmark score.
+
+\begin{theorem}[Exact balanced-score CPTP decoder]\label{thm:decoder}
+Define the linear map $D:\calB(\calH_{16})\to\calB(\mathbb{C}^2)$ by
+\begin{equation}
+  D(\sigma) = V_0^\dagger \sigma V_0 + \sum_{a=1}^3 \Tr\!\bigl(A_a^{(1)}\sigma\bigr)\Bigl(\frac{\id_2}{2} - \frac{L_a}{3}\Bigr) + \Tr(P_2\sigma)\,\frac{\id_2}{2}. \label{eq:decoder_def}
+\end{equation}
+Then $D$ is completely positive and trace-preserving, and its Hilbert--Schmidt adjoint satisfies the exact identity
+\begin{equation}
+  D^*(L_a) = B_a + C, \qquad C := \frac{1}{3}P_1 + P_2, \qquad \forall a\in\{1,2,3\}. \label{eq:decoder_adj}
+\end{equation}
+Analogously, for a fixed triangle $\{12,13,23\}$, the CPTP map $D_{\mathrm{tri}}$ that retains the multiplicity qubit on $\calH_{1/2}^{(123)}$ (tracing out the spin-$1/2$ magnetic factor and site $4$) and prepares $\id_2/2$ on $\calH_{3/2}^{(123)}$ satisfies $D_{\mathrm{tri}}^*(L_a) = -S_{e_a} + P_{\calH_{3/2}^{(123)}}$.
+\end{theorem}
+
+\begin{proof}
+Each prepared operator $\tau_a = \tfrac{\id_2}{2} - \tfrac{L_a}{3}$ has eigenvalues $\tfrac{1}{2}\pm\tfrac{1}{3}\in\{\tfrac{1}{6},\tfrac{5}{6}\} > 0$, and $P_0 + \sum_{a=1}^3 A_a^{(1)} + P_2 = \id_{16}$ by Proposition~\ref{prop:mixture}, so $D$ is a measure-and-prepare extension of the code projection $V_0^\dagger(\cdot)V_0$, hence CPTP. For each $a,b\in\{1,2,3\}$, using $\Tr(L_b L_a) = 2\vvec{n}_b\cdot\vvec{n}_a = 3\delta_{ab}-1$ gives
+\begin{equation}
+  \Tr(\tau_b L_a) = -\frac{1}{3}\Tr(L_b L_a) = -\delta_{ab} + \frac{1}{3}.
+\end{equation}
+Since $\Tr(L_a)=0$, the adjoint evaluates to
+\begin{equation}
+  D^*(L_a) = V_0 L_a V_0^\dagger + \sum_{b=1}^3 \Bigl(-\delta_{ab}+\frac{1}{3}\Bigr)A_b^{(1)} + 0\cdot P_2
+           = P_0 B_a P_0 - A_a^{(1)} + \frac{1}{3}P_1.
+\end{equation}
+Because $B_a = P_0 B_a P_0 - A_a^{(1)} - P_2$, adding $C = \tfrac{1}{3}P_1 + P_2$ gives~\eqref{eq:decoder_adj}. Averaging the four triangle decoders also gives a complementary-pair decoder: the mean of their symmetric-sector offsets is $J^2/6=C$, since each pair occurs in two triangles. The triangle identity follows immediately because $D_{\mathrm{tri}}^*(L_a) = (-S_{e_a})P_{\calH_{1/2}^{(123)}} = (-S_{e_a}) + P_{\calH_{3/2}^{(123)}}$.
+\end{proof}
+
+\begin{corollary}[Pooled-score equivalence and exact prior-imbalance error]\label{cor:pooled}
+Let $\calE:\calB(\mathbb{C}^2)\to\calB(\calH_{16})$ be \emph{any} completely positive trace-nonincreasing map (covering coherent channels, entanglement-breaking maps, and arbitrary input-dependent early-heralding filters) with positive pooled acceptance $\eta = \tfrac{1}{6}\sum_{a,s}\Tr[\calE(\rho_{a,s})] = \Tr[\calE(\id_2/2)] > 0$. For arbitrary axis weights $p=(p_1,p_2,p_3)$ with fair signs $\Prb(s=\pm 1\mid a)=\tfrac{1}{2}$, the decoded and physical pooled match numerators $N_{\mathrm{dec}}(D\circ\calE)$ and $N_{\mathrm{phys}}(\calE)$ satisfy $\eta_{\mathrm{dec}} = \eta_{\mathrm{phys}} = \eta$ and
+\begin{equation}
+  N_{\mathrm{dec}}(D\circ\calE) - N_{\mathrm{phys}}(\calE)
+  = \frac{1}{4}\Tr\!\Bigl[\calE\!\Bigl(\sum_{a=1}^3 p_a L_a\Bigr)\,C\Bigr], \label{eq:exact_shift}
+\end{equation}
+with $C = \tfrac{1}{3}P_1+P_2$ (complementary pairs) or $C = P_{\calH_{3/2}^{(123)}}$ (fixed triangle). In particular, at uniform weights $p = (1/3,1/3,1/3)$, $\sum_a p_a L_a = 0$, so $F_{\mathrm{dec}}^{\mathrm{pooled}}(D\circ\calE) = F_{\mathrm{phys}}^{\mathrm{pooled}}(\calE)$ identically.
+\end{corollary}
+
+\begin{proof}
+Since $D$ is trace-preserving, $\Tr[D(\calE(\rho))] = \Tr[\calE(\rho)]$ for every $\rho$, giving $\eta_{\mathrm{dec}} = \eta_{\mathrm{phys}}$. By~\eqref{eq:decoder_adj}, for every $(a,s)$,
+\begin{equation}
+  \Tr\!\left[D(\calE(\rho_{a,s}))\frac{\id_2+sL_a}{2}\right] - \Tr\!\left[\calE(\rho_{a,s})\frac{\id_{16}+sO_a}{2}\right]
+  = \frac{s}{2}\Tr\!\left[\calE(\rho_{a,s})\,C\right].
+\end{equation}
+Summing over $s\in\{\pm 1\}$ with weight $p_a/2$ uses $\rho_{a,+}-\rho_{a,-} = L_a$ and $\tfrac{p_a}{2}\cdot\tfrac{1}{2}=\tfrac{p_a}{4}$, yielding~\eqref{eq:exact_shift}.
+\end{proof}
+
+Because $D\circ\calE$ is a logical qubit map that remains entanglement-breaking whenever $\calE$ is entanglement-breaking (even with input-dependent early heralding), Corollary~\ref{cor:pooled} reduces the pooled match-score bounds for randomized complementary pairs and fixed triangles with uniform axes and fair signs to the corresponding logical qubit test. The star has a higher ceiling. At the same time, the identity has three sharp regimes where the cancellation fails:
+\begin{enumerate}
+  \item \emph{Separate per-label normalization under early heralding.} Suppose an early filter measures $L_1$, accepts $+1$ with probability $1$ while outputting a $j=2$ state, and accepts $-1$ with probability $1/3$ while outputting the maximally mixed code state $P_0/2$. While pooled scores agree identically by Corollary~\ref{cor:pooled}, the equally weighted average of the six separately normalized per-label conditional match rates is $29/60 \approx 0.483333$ physically versus $1/2$ after applying $D$.
+  \item \emph{Unequal axis weights or basis hints.} When $p \ne (1/3,1/3,1/3)$, $\sum_a p_a L_a \ne 0$ and the shift~\eqref{eq:exact_shift} can be negative, so the physical score can exceed the decoded score. For the entanglement-breaking channel $\calE_2(\rho) = \Tr(\rho_{1,+}\rho)V_0\rho_{1,+}V_0^\dagger + \Tr(\rho_{1,-}\rho)|0000\rangle\langle 0000|$ (whose second output lies in $j=2$), $\Tr[\calE_2(L_1)C] = -1$; hence $p=(1,0,0)$ gives $F_{\mathrm{dec}} - F_{\mathrm{phys}} = -1/4$ ($F_{\mathrm{phys}} = 1$ versus $F_{\mathrm{dec}} = 3/4$), and a basis hint $p=(2/3,1/6,1/6)$ gives $F_{\mathrm{phys}} - F_{\mathrm{dec}} = +1/8$.
+  \item \emph{Biased signs.} Even at uniform axis weights $p=(1/3,1/3,1/3)$, setting $\Prb(s=+1\mid a) = 0$ (all negative signs) allows the constant $j=2$ output $|0000\rangle$ to score $F_{\mathrm{phys}} = 1$ physically versus $F_{\mathrm{dec}} = 1/2$ after $D$.
+\end{enumerate}
+
+The decoder can change an individual channel score under unequal axis weights. The optimized classical ceiling nevertheless has a simple expression for any axis distribution with fair signs.
+
+\begin{proposition}[Unequal fair-sign priors still match the logical EB ceiling]\label{prop:unequal_priors}
+For any probability vector $p=(p_1,p_2,p_3)$ with fair signs $\Prb(s=\pm 1\mid a)=1/2$, let $\Delta := \|\sum_{a=1}^3 p_a \vvec{n}_a\| = \sqrt{p_1^2+p_2^2+p_3^2-p_1 p_2-p_2 p_3-p_3 p_1} \in [0,1]$. Both the randomized complementary-pair receiver and every fixed triangle receiver have exact sixteen-dimensional measure-and-prepare ceiling
+\begin{equation}
+  F_{\mathrm{EB}}(p) = \frac{3+\Delta}{4}, \label{eq:unequal_ceiling}
+\end{equation}
+identical to the two-dimensional logical ceiling on $\calH_0$.
+\end{proposition}
+
+\begin{proof}
+With fair signs, the operator whose maximal eigenvalue bounds the conditional score above its baseline is
+\[
+G_p(\vvec m)=\sum_a p_a(\vvec m\cdot\vvec n_a)O_a,
+\qquad F_{\mathrm{EB}}(p)\le\tfrac12+\tfrac12\max_{\|\vvec m\|\le1}\lambda_{\max}(G_p(\vvec m)).
+\]
+On the logical sector, or the triangle's multiplicity qubit, its eigenvalues are $\pm\|M_p\vvec m\|$, where $M_p=\sum_a p_a\vvec n_a\vvec n_a^\top$. Write $\vvec n_a=(\cos\phi_a,\sin\phi_a)$ with $\phi_a=2\pi(a-1)/3$. The planar matrix $M_p$ has trace one. Its two eigenvalues differ by $|\sum_a p_a e^{2i\phi_a}|=\Delta$, since $2\phi_a\equiv -\phi_a\pmod{2\pi}$. Its larger eigenvalue is therefore $(1+\Delta)/2$. On the fully symmetric sector of either receiver, $O_a=-\id$, so $\lambda_{\max}(G_p)$ is at most $\Delta\le(1+\Delta)/2$.
+Finally, on $j=1$ for complementary pairs, Proposition~\ref{prop:mixture} gives eigenvalues $\{-p_a(\vvec{m}\cdot\vvec{n}_a)\}$, bounded above by $p_{\max} := \max_a p_a$. Without loss of generality let $p_1 = p_{\max}$; then
+\begin{equation}
+  \Delta = \sqrt{\frac{1}{4}(3p_1-1)^2 + \frac{3}{4}(p_2-p_3)^2} \ge \frac{3p_1-1}{2} \ge 2p_1 - 1,
+\end{equation}
+because $\tfrac{3p_1-1}{2} - (2p_1-1) = \tfrac{1-p_1}{2} \ge 0$. Thus $p_{\max} \le (1+\Delta)/2$, so neither $j=1$ nor $j=2$ can exceed the logical sector. For attainment, measure along a principal eigenvector of $M_p$ and encode the corresponding eigenstate on each outcome. The two antipodal POVM directions attain the upper bound.
+\end{proof}
+
+\section{Calibration, Imperfect Effects, and a Routed Plaquette Receiver}\label{sec:practical}
+
+A fixed star can be tested in two ways: by calibrating its total spin on separate trials, or by counting singlet outcomes on the scored trials themselves. We then bound the effect of detector error and give a nearest-neighbor measurement sequence for a triangle on a $2\times2$ plaquette.
+
+\subsection{Spin-sector calibration for fixed stars}\label{sec:calibration}
+
+If scoring uses the fixed star $\{12,13,14\}$ and separate calibration trials can access all six pairs, the uncalibrated score ceiling is $\alpha \approx 78.102344\%$. However, by~\eqref{eq:Jsq}, the total spin squared $J^2 = \sum_{1\le i<j\le 4} S_{ij}$ can be estimated using the same pair singlet/triplet readout across all six pairs on separate representative calibration trials. For calibration, privately randomize which committed outputs will be scored and which pair will be measured on a calibration trial. A device warned of calibration could supply code states only on those trials. A finite-sample application needs an upper confidence bound for the mean on this common accepted ensemble. Write $s = \langle J^2 \rangle \in [0,6]$ for the ensemble mean on the output states. Because every pair swap commutes with $J^2$, cross-sector coherences vanish in both the score and $s$, so a measure-and-prepare channel with mean output sector weights $(w_0,w_1,w_2)$ on its scored trials satisfies $s = 2w_1 + 6w_2$ and $F_{\mathrm{EB}} \le \tfrac{3}{4}w_0 + \alpha w_1 + \tfrac{1}{2}w_2$. Maximizing this linear functional subject to $w_j \ge 0$, $\sum_j w_j = 1$, and $2w_1 + 6w_2 = s$ yields the sharp piecewise-linear calibration curve connecting $(0,\tfrac{3}{4})$, $(2,\alpha)$, and $(6,\tfrac{1}{2})$:
+\begin{equation}
+  F_{\mathrm{EB}}^{\mathrm{star}}(s) =
+  \begin{cases}
+    \dfrac{3}{4} + \Bigl(\alpha - \dfrac{3}{4}\Bigr)\dfrac{s}{2}, & 0 \le s \le 2, \\[8pt]
+    \alpha - \Bigl(\alpha - \dfrac{1}{2}\Bigr)\dfrac{s-2}{4}, & 2 \le s \le 6.
+  \end{cases} \label{eq:calib_exact}
+\end{equation}
+Every vertex is attained by the same three-outcome trine input POVM changing only the output spin sector, so mixing adjacent strategies attains every point on~\eqref{eq:calib_exact}. If calibration establishes only an upper bound $s \le s_0$, maximizing~\eqref{eq:calib_exact} over $s\in[0,s_0]$ yields the sharp monotone bound
+\begin{equation}
+  F_{\mathrm{EB}}^{\mathrm{star}}(s \le s_0) = \frac{3}{4} + \Bigl(\alpha - \frac{3}{4}\Bigr)\min\!\Bigl(1,\frac{s_0}{2}\Bigr). \label{eq:calib_upper}
+\end{equation}
+For example, verifying $s_0 = 0.2$ lowers the fixed-star classical ceiling from $78.1023\%$ to $\approx 75.3102\%$.
+
+\input{star-check.tex}
+
+
+
+\subsection{Operator-norm bound for imperfect binary effects}\label{sec:perturbation}
+
+Real hardware never implements ideal projective effects $\{Q_a,\id_{16}-Q_a\}$ exactly. The following bound quantifies how calibration errors in the physical POVM effects relax the benchmark ceiling.
+
+\begin{theorem}[Detector-error perturbation bound]\label{thm:norm_error}
+Assume uniform settings and fair signs. For each $a\in\{1,2,3\}$ let $Q_a$ be the ideal singlet effect, including its average over complementary pairs if randomized. Suppose the actual physical binary measurement has POVM effects $\{\tilde{Q}_a,\id_{16}-\tilde{Q}_a\}$ satisfying operator-norm error $\|\tilde{Q}_a - Q_a\|_\infty \le \varepsilon_a$ relative to the ideal effects $\{Q_a,\id_{16}-Q_a\}$. Then for every completely positive trace-nonincreasing channel $\calE:\calB(\mathbb{C}^2)\to\calB(\calH_{16})$ with pooled acceptance $\eta = \Tr[\calE(\id_2/2)] > 0$, the actual and ideal pooled match scores satisfy
+\begin{equation}
+  \bigl|\tilde{F}_{\mathrm{pooled}}(\calE) - F_{\mathrm{pooled}}(\calE)\bigr| \le \bar{\varepsilon} := \frac{\varepsilon_1 + \varepsilon_2 + \varepsilon_3}{3}. \label{eq:norm_bound}
+\end{equation}
+In particular, the measure-and-prepare upper bound of an imperfect triangle or randomized complementary-pair receiver is at most $\tfrac{3}{4} + \bar{\varepsilon}$.
+\end{theorem}
+
+\begin{proof}
+Set $\Delta_a := \tilde{Q}_a - Q_a$ and $\sigma_{a,s} := \calE(\rho_{a,s}) \ge 0$. Because $(\id_{16}-\tilde{Q}_a) - (\id_{16}-Q_a) = -\Delta_a$, the pooled score difference is
+\begin{equation}
+  \tilde{F}_{\mathrm{pooled}}(\calE) - F_{\mathrm{pooled}}(\calE)
+  = \frac{1}{6\eta}\sum_{a=1}^3 \Tr\!\bigl[\Delta_a(\sigma_{a,+} - \sigma_{a,-})\bigr].
+\end{equation}
+By the triangle inequality and $|\Tr(\Delta_a \sigma)| \le \|\Delta_a\|_\infty \Tr(\sigma)$ for $\sigma \ge 0$, each term is bounded by
+\begin{equation}
+  \bigl|\Tr[\Delta_a(\sigma_{a,+} - \sigma_{a,-})]\bigr|
+  \le \varepsilon_a \bigl(\Tr(\sigma_{a,+}) + \Tr(\sigma_{a,-})\bigr)
+  = \varepsilon_a \Tr\!\bigl[\calE(\rho_{a,+} + \rho_{a,-})\bigr].
+\end{equation}
+Because $\rho_{a,+} + \rho_{a,-} = \id_2$ independently of $a$, we have $\Tr[\calE(\rho_{a,+} + \rho_{a,-})] = \Tr[\calE(\id_2)] = 2\eta$ for all three settings. Summing over $a=1,2,3$ cancels $2\eta$ identically:
+\begin{equation}
+  \bigl|\tilde{F}_{\mathrm{pooled}}(\calE) - F_{\mathrm{pooled}}(\calE)\bigr|
+  \le \frac{1}{6\eta}\sum_{a=1}^3 2\eta\,\varepsilon_a = \frac{\varepsilon_1+\varepsilon_2+\varepsilon_3}{3}.
+\end{equation}
+Applying this to any measure-and-prepare $\calE$ with ideal ceiling $3/4$ yields $\tilde{F}_{\mathrm{pooled}}(\calE) \le 3/4 + \bar{\varepsilon}$.
+\end{proof}
+
+The requirement $\|\tilde{Q}_a - Q_a\|_\infty \le \varepsilon_a$ is a worst-case operator-norm bound across the entire sixteen-dimensional four-spin Hilbert space $\calH_{16}$---covering the off-code $j=1,2$ sectors and all cross-sector matrix elements, not merely readout infidelity on the code space $\calH_0$. Physical leakage outside the single-occupancy four-spin manifold $\calH_{16}$ (such as double-occupancy charge states, excited orbital or valley levels, particle loss, or extra optical modes) is not bounded by Theorem~\ref{thm:norm_error} unless suppressed by a trusted, setting-independent projection onto $\calH_{16}$ before the setting is revealed, or bounded explicitly on the enlarged physical Hilbert space $\calH_{\mathrm{phys}} \supset \calH_{16}$. Only for an ideal noiseless wire scoring $1$ does $\bar\varepsilon<1/8$ suffice to preserve a worst-case asymptotic gap between its lower bound $1-\bar\varepsilon$ and the replacement upper bound $3/4+\bar\varepsilon$; a noisy channel with a small empirical margin requires a correspondingly tighter calibration budget (Section~\ref{sec:plaquette}).
+
+For the star statistic $W=F+\tfrac12\Prb(\text{singlet})$, the detector perturbation on the ideal source is
+\[
+  \widetilde W-W=\frac{1}{6\eta}\sum_a
+   \Tr\!\left[\Delta_a\left(\tfrac32\sigma_{a,+}-\tfrac12\sigma_{a,-}\right)\right].
+\]
+Write $\calE^*(\id_{16})=\eta\id_2+\vvec v\cdot\vvec\sigma$ on the logical input. Positivity and trace-nonincreasingness give $\|\vvec v\|\le\min(\eta,1-\eta)$, and $\Tr(\sigma_{a,s})=\eta+s\vvec v\cdot\vvec n_a$. Taking the absolute value gives the acceptance-dependent bound
+\begin{equation}
+  |\widetilde W-W|
+  \le \bar\varepsilon+
+    \frac{\min(\eta,1-\eta)}{6\eta}\left\|\sum_a\varepsilon_a\vvec n_a\right\|
+  \le \tfrac32\bar\varepsilon . \label{eq:star_detector_bound}
+\end{equation}
+The first bound reduces to $\bar\varepsilon$ without discards, or for equal error allowances on all three axes even with early heralding. The universal factor $3/2$ can occur when only one axis $a$ has an error. Accept the $+1$ outcome of measuring $L_a$ and prepare a symmetric four-spin state. Set $\widetilde Q_a=Q_a+\varepsilon_a(\id_{16}-Q_a)$ with $0\le\varepsilon_a\le1$, and keep the other two effects ideal. This physical binary readout gives $\widetilde W-W=\varepsilon_a/2=3\bar\varepsilon/2$ at $\eta=1/2$.
+
+\subsection{Source preparation error and early acceptance}\label{sec:source_calibration}
+
+Let $\rho'_{a,s}$ be the whole state delivered to the tested device, including any source leakage reaching it. Compare it with the ideal $\rho_{a,s}$ embedded in the same input space, and suppose $\|\rho'_{a,s}-\rho_{a,s}\|_1/2\le\delta_{\rm prep}$ for every label. The same trace-nonincreasing measure-and-prepare map acts on all inputs, committed before either label is disclosed. Let $\eta'$ and $\eta$ denote pooled acceptance for the actual and ideal preparations under that map. Since the acceptance effect is between zero and the identity, $|\eta'-\eta|\le\delta_{\rm prep}$.
+
+Fix the receiver and let $B\in[0,1]$ be its valid ideal-source classical ceiling for the match score. For example, take $B=\min(1,3/4+\bar\varepsilon)$ for a calibrated triangle. If $M_{a,s}$ is the receiver's match effect, the adjoint of the accepted map sends $M_{a,s}-B\id_{16}$ to an operator with spectrum in $[-B,1-B]$. Its expectation changes by at most $\delta_{\rm prep}$ between the two source states. Write $N'$ and $N$ for the actual and ideal pooled probabilities of both acceptance and a match. Averaging gives $N'-B\eta'\le\delta_{\rm prep}$, since $N\le B\eta$ also holds when $\eta=0$. Thus for $\eta'>0$,
+\begin{equation}
+  F'_{\rm pooled}\le\min\!\left(1,B+\frac{\delta_{\rm prep}}{\eta'}\right).
+  \label{eq:source_match_bound}
+\end{equation}
+The detector allowance is already in $B$. The preparation allowance is divided by the actual pooled acceptance.
+
+For the star score use an ideal-source bound $b\in[1,3/2]$ for the same receiver, such as $b=\min(3/2,1+3\bar\varepsilon/2)$. Its score effects are $\tfrac32\widetilde Q_a$ for the positive sign and $\id_{16}-\tfrac12\widetilde Q_a$ for the negative sign. After subtracting $b\id_{16}$ and applying the accepted adjoint, their spectral widths are at most $3/2$ and $b-1/2$, respectively. Averaging over fair signs yields
+\begin{equation}
+  W'\le\min\!\left(\tfrac32,b+\frac{(b+1)\delta_{\rm prep}}{2\eta'}\right).
+  \label{eq:source_star_bound}
+\end{equation}
+
+These bounds allow source errors correlated with the label. For example, choose six orthogonal off-code flags $e_{a,s}$ and replace each signal by the mixture $(1-d)\rho_{a,s}+d\lvert e_{a,s}\rangle\langle e_{a,s}\rvert$. Its trace-distance error is $d$. A classical device accepts exactly the flag outcomes, identifies the label and sends the ideal matching state. This achieves $F'_{\rm pooled}=1$ at acceptance $d$, or at any smaller positive acceptance by thinning flagged outcomes. The logical bound therefore needs calibration of the delivered source as well as the detector. For a triangle with ideal effects,~\eqref{eq:source_match_bound} yields a nontrivial ceiling only when $\eta'>4\delta_{\rm prep}$.
+
+\subsection{Proposed routed triangle receiver on a \texorpdfstring{$2\times 2$}{2 by 2} plaquette}\label{sec:plaquette}
+
+Four-spin singlet-triplet ingredients already exist in semiconductor quantum-dot arrays. Wang \emph{et al.}~\cite[Fig.~4]{wang} operated a $2\times 2$ germanium hole-spin plaquette with sites numbered cyclically $1\text{--}2\text{--}3\text{--}4\text{--}1$ around the square (matching Figure~\ref{fig:wiring}), and performed sequential latched Pauli spin-blockade readout of two parallel pairs per shot along both nearest-neighbor configurations: horizontal ($12\mid 34$) and vertical ($23\mid 14$). Those measurements supply the geometry needed for complementary-pair access for \emph{two of the three} four-spin singlet partitions (and on $\calH_0$, reading both parallel pairs also supplies a free consistency check because complementary pairs always agree). Moreover, in an equal-exchange Heisenberg ring around the square, the nondegenerate $j=0$ ground state (their $s$-wave resonating-valence-bond state) is exactly the minus signal $\rho_{2,-}$ of the diagonal partition $13\mid 24$, while the excited $j=0$ state (their $d$-wave state) is its plus signal $\rho_{2,+}$, since the $s$-wave state is orthogonal to $\rho_{2,+}$ and has ideal both-singlet probability $3/4$ on each measured nearest-neighbor partition compared with $1/4$ for the $d$-wave state. Along with the horizontal and vertical singlet products, this gives four of the six ideal preparation targets. Wang \emph{et al.}~\cite[Fig.~5d--h]{wang} used a nearest-neighbor exchange pulse on $23$ to convert neighboring correlations into diagonal correlations during $d$-wave state preparation.
+
+The experimental scope of Ref.~\cite{wang} is narrower than the benchmark studied here. Wang \emph{et al.}\ demonstrated state preparation and two-partition nearest-neighbor readouts in a quantum-simulation experiment; they did not execute a memory benchmark, did not implement a third routed measurement setting on committed unknown outputs, and did not certify singlet-versus-all-three-triplets readout uniformly across $\calH_{16}$ (note that Pauli spin blockade can also operate as a spin-parity readout~\cite{seedhouse}). In particular, the preparation-conditioned joint probabilities reported in Ref.~\cite{wang} supply neither a worst-case operator-norm bound $\|\tilde{Q}_a-Q_a\|_\infty$ on the full sixteen-dimensional spin space nor a bound on leakage into non-spin charge or excited-orbital states. We therefore cite the plaquette solely as hardware motivation for $2\times 2$ nearest-neighbor pair access and state preparation; the routed third setting and error budget below are an untested proposal, and no experimental data from Ref.~\cite{wang} are reanalyzed.
+
+Because two partitions alone have logical ceiling $7/8 = 87.5\%$ (Section~\ref{sec:intro}), reaching the $75\%$ threshold requires the third (diagonal) partition $13\mid 24$. Without adding a diagonal coupler, the full three-setting \emph{triangle} receiver $\{12,23,13\}$ (leaving site $4$ untouched) can be realized using only nearest-neighbor operations around the cyclic square $1\text{--}2\text{--}3\text{--}4\text{--}1$:
+\begin{itemize}
+  \item Partition $12\mid 34$: read pair $12$ directly via $Q_{12}$.
+  \item Partition $23\mid 14$: read pair $23$ directly via $Q_{23}$.
+  \item Partition $13\mid 24$: apply a nearest-neighbor exchange $\mathrm{SWAP}_{12}$, then read pair $23$ directly.
+\end{itemize}
+Because $S_{12} S_{23} S_{12} = S_{13}$, the routed measurement realizes the exact diagonal singlet effect:
+\begin{equation}
+  S_{12}\,Q_{23}\,S_{12} = S_{12}\frac{\id_{16}-S_{23}}{2}S_{12} = \frac{\id_{16}-S_{13}}{2} = Q_{13}. \label{eq:routing}
+\end{equation}
+If the physical routing gate is an imperfect CPTP channel $\calW$ preceding an imperfect direct readout $\tilde{Q}_{23}$, the effective routed effect is $\tilde{Q}_{13} = \calW^*(\tilde{Q}_{23})$. Since the unital adjoint $\calW^*$ is contractive in operator norm, the triangle inequality gives
+\begin{equation}
+  \varepsilon_{13} = \|\calW^*(\tilde{Q}_{23}) - Q_{13}\|_\infty
+  \le \varepsilon_{23} + \|\calW^*(Q_{23}) - S_{12} Q_{23} S_{12}\|_\infty, \label{eq:routing_err}
+\end{equation}
+which enters the certified upper bound~\eqref{eq:norm_bound} with weight $1/3$.
+
+To illustrate how observed score margins interact with both detector calibration error and finite-sample statistical uncertainty, consider a prespecified run of $n=2000$ scored trials with ideal source preparations, fresh independent uniform labels, and no discarded trials. Even if a measure-and-prepare device uses the full classical history to choose its next strategy, its conditional probability of a match on each trial is bounded by the single-trial classical ceiling $p$. Consequently its total match count $X$ is stochastically dominated by $B_p\sim\mathrm{Binomial}(n,p)$. For example, coupling each successive binary verdict to a fresh uniform random number also couples it below a Bernoulli-$p$ verdict. This permits a one-sided test without assuming identical device behavior across trials.
+
+Suppose a synthetic run records $1540$ matches, an illustrative rate of $77.0\%$, two percentage points above the ideal triangle ceiling. A star permits this rate from a classical replacement; applying Figure~\ref{fig:stardata} would also require the singlet counts and a bounded-martingale uncertainty bound on $W$. For an ideal triangle ($p=3/4$), the exact binomial upper tail gives
+\begin{equation}
+  \Prb_{\mathrm{EB}}(X\ge1540)\le \Prb(B_{3/4}\ge1540)\simeq 0.019986695.
+\end{equation}
+As a purely illustrative error budget---not a measured or claimed hardware bound on the full sixteen-dimensional effect error---taking $\bar\varepsilon=0.01$ raises the certified ceiling to $p=0.76$, leaving a margin of one percentage point and yielding
+\begin{equation}
+  \Prb_{\mathrm{EB}}(X\ge1540)\le \Prb(B_{0.76}\ge1540)\simeq 0.153583663.
+\end{equation}
+For these counts the one-sided $5\%$ test has a detector-error cutoff. Solving $\Prb(B_{p^*}\ge 1540)=0.05$ gives $p^*\simeq0.75398333$. The largest certified mean effect error for which the upper tail is at most $0.05$ is therefore $\bar\varepsilon^*=p^*-3/4\simeq0.00398333$, about $0.398$ percentage points. With an ideal triangle the test excludes classical replacement; with the illustrative $1\%$ allowance these counts are inconclusive. The $1/8$ condition in Section~\ref{sec:perturbation} concerns separation from an ideal wire. The finite-sample cutoff here treats the calibration bound as given. If that bound is itself estimated, its failure probability and the scoring test must share the overall error budget. The two upper tails and the bracket on $p^*$ follow from exact binomial sums. With imperfect preparations and no discards, the same counts require $\bar\varepsilon+\delta_{\rm prep}\le p^*-3/4$ for this test to reject using the combined calibration bound.
+
+\section{Discussion and Scope}\label{sec:discussion}
+
+Table~\ref{tab:assumptions} summarizes the operational assumptions required for the $75\%$ single-copy classical ceiling.
+
+\begin{table}[!htb]
+  \centering
+  \caption{Assumptions behind the $75\%$ classical ceiling for one copy per trial.}
+  \label{tab:assumptions}
+  \smallskip
+  \small
+  \newcommand{\cell}[1]{{\raggedright #1\par}}
+  \setlength{\tabcolsep}{5pt}
+  \begin{tabular}{@{}p{.21\linewidth}
+                      p{.32\linewidth}
+                      p{\dimexpr.47\linewidth-4\tabcolsep\relax}@{}}
+    \toprule
+    \cell{Assumption} & \cell{Required condition} & \cell{Effect of changing it} \\
+    \midrule
+    \cell{Receiver wiring} & \cell{Triangle or uniformly randomized complementary pairs} & \cell{A fixed star raises the ceiling to $78.10\%$ (Theorem~\ref{thm:dichotomy}).} \\ \addlinespace
+    \cell{Source calibration} & \cell{Trace-distance error $\delta_{\rm prep}$ on the whole state delivered to the device} & \cell{The pooled score allowance is $\delta_{\rm prep}/\eta'$ at actual acceptance $\eta'$. Label-dependent leakage can give a perfect score at low acceptance.} \\ \addlinespace
+    \cell{Detector calibration} & \cell{Full $16$-dimensional bound $\|\tilde{Q}_a-Q_a\|_\infty\le\varepsilon_a$; no unmodeled leakage outside $\calH_{16}$} & \cell{The ceiling rises by at most the mean error $\bar\varepsilon$ on $\calH_{16}$ (Theorem~\ref{thm:norm_error}); extra-mode leakage is not covered without a trusted projection or enlarged bound.} \\ \addlinespace
+    \cell{Pooled counts} & \cell{Uniform axes, fair signs; commit output and acceptance before revealing the axis.} & \cell{With late selection a classical device can accept only its measured axis and score $1$ on the accepted third.} \\ \addlinespace
+    \cell{Record access} & \cell{Preparation label hidden (or at most one additive modulo-$6$ share accessible)} & \cell{One writable share preserves every wiring ceiling for jointly measure-and-prepare spin and record outputs, whereas access to both shares permits a passive counterfeit with score~$1$ (Appendix~\ref{app:records}).} \\ \addlinespace
+    \cell{Site labels} & \cell{Known sites for each pair} & \cell{Uniform site permutations depolarize the code to $\id_2/2$.} \\
+    \bottomrule
+  \end{tabular}
+\end{table}
+
+The individual building blocks of this benchmark belong to established quantum-information literature and carry no priority claim here: Boileau \emph{et al.}~\cite[Eq.~(2)]{boileau} described the four-spin singlet pairings and the role of site labels; Migda{\l} and Banaszek~\cite[Sec.~III]{migdal} proposed their pair readout and explicitly raised the off-code loophole; Bourennane \emph{et al.}~\cite{bourennane} demonstrated the four-photon decoherence-free qubit with single-photon polarization analysis; Tabia and Englert~\cite[Eqs.~(5) and~(11)]{tabia} wrote the three-qubit triangle pair-singlet projectors and their logical trine reduction on $J_{123}=1/2$ while discarding the $J_{123}=3/2$ sector; Fuchs and Sasaki~\cite[Eq.~(91)]{fuchs} established the $3/4$ accessible-fidelity ceiling for planar symmetric qubit ensembles; Wang \emph{et al.}~\cite[Fig.~4]{wang} demonstrated state preparation and sequential two-of-three singlet/triplet partition readouts on a $2\times 2$ germanium spin-qubit plaquette; and Beaudry, Moroder, Gittsovich, Li, Nahar, and collaborators~\cite{beaudry,moroder,gittsovich,li_lutkenhaus,nahar} developed the theory of detector squashing and task-specific reductions, alongside game-based quantum memory verification~\cite{rosset} and causal-inference limits~\cite{ried}.
+
+Theorem~\ref{thm:dichotomy} shows when a single pair measurement per trial achieves the ideal logical ceiling without a total-spin projection. The decoder in Section~\ref{sec:decoder} identifies the balanced score that survives the reduction to a logical qubit. The same-trial witness in Section~\ref{sec:star_check} gives a complementary certificate when the hardware fixes a star. In an implementation, the score margin depends on source calibration, full-space detector calibration, control of extra modes and finite-sample uncertainty.
+
+\paragraph{Reproducibility.}
+The source archive includes the LaTeX, vector figures and verification code. See \texttt{anc/REPRODUCING.md} for instructions. Trial counts and numerical examples are synthetic or computed from the stated model. The code and formal proof are available in the \href{https://github.com/eprnn/four-spin-memory-benchmark/tree/v1.1.0}{versioned public companion (v1.1.0)}. The \href{https://github.com/eprnn/four-spin-memory-benchmark/blob/v1.1.0/lean/FourSpin/Dichotomy.lean}{Lean proof of Theorem~\ref*{thm:dichotomy}} verifies the upper bounds and attaining strategies for all eight ideal fixed wirings and all finite-outcome single-copy measure-and-prepare strategies with arbitrary four-spin output states. The manuscript gives separate arguments for the decoder, detector calibration, statistical tests and record sharing.
+
+\appendix
+\section{Protected Classical Records and Two-Share Counterfeits}\label{app:records}
+
+Every memory benchmark relies not only on its detector model but also on how the classical source labels $(a,s)$ are protected between preparation and verification. Here we establish a sharp dividing line between access to one classical share and access to two.
+
+Order the three trine axes $\vvec{n}_1,\vvec{n}_2,\vvec{n}_3$ counterclockwise at angles $0^\circ,120^\circ,240^\circ$ in the Bloch plane with unit normal $\vvec{u}$, and index the six signal states cyclically around the regular hexagon by $k \in \mathbb{Z}_6$ at angles $60^\circ k$:
+\begin{equation}
+  \rho_k = \frac{1}{2}\bigl(\id_2 + \vvec{v}_k \cdot \vvec{\sigma}\bigr), \qquad
+  \vvec{v}_k := (-1)^k \vvec{n}_{a(k)}, \qquad a(k)\in\{1,2,3\},\quad a(k)\equiv 1-k \pmod{3}. \label{eq:hex_order}
+\end{equation}
+Consecutive labels alternate in sign $(-1)^k$ and are related by the fixed $60^\circ$ Bloch-plane rotation $R_1$ ($R_d \vvec{v}_k = \vvec{v}_{(k+d)\bmod 6}$), realized on $\mathbb{C}^2$ by $U = \exp(-i\tfrac{\pi}{6}\vvec{u}\cdot\vvec{\sigma})$:
+\begin{equation}
+  U^d \rho_k U^{-d} = \rho_{(k+d)\bmod 6}, \qquad \sum_{k=0}^5 (-1)^{k+d}\rho_k = (-1)^d \sum_{k=0}^5 (-1)^k \rho_k = 0 \qquad (\forall d\in\mathbb{Z}_6). \label{eq:hex_sym}
+\end{equation}
+Store the label $k$ in two identified classical registers as uniform additive modulo-$6$ shares $(r,\, k-r \bmod 6)$, where $r\in\mathbb{Z}_6$ is uniform and independent of $k$. Either register alone is uniformly distributed and completely independent of $k$.
+
+\begin{theorem}[One-writable-share invariance for every wiring]\label{thm:one_share}
+Suppose the device measures its single quantum input and then prepares both its output and its record from the classical outcome. It may read and arbitrarily rewrite one classical share---replacing $r$ by $r'(r,x)\in\mathbb{Z}_6$ as an arbitrary function of both $r$ and its classical measurement outcome $x$---while having no access to the second share $k-r \bmod 6$ or any other copy of $k$. The reader reconstructs $k' = (r' + (k-r)) \bmod 6$ and scores the physical output with any fixed wiring $\{O_a = -S_{e_a}\}$ or with the randomized complementary-pair receiver $\{O_a = B_a\}$. Then the sharp pooled measure-and-prepare ceiling on $\calH_{16}$ is completely unchanged: $3/4$ for every triangle and for the complementary-pair receiver, and $\alpha \approx 78.102344\%$ for every star.
+\end{theorem}
+
+\begin{proof}
+Fix the exposed share $r\in\mathbb{Z}_6$ and one outcome $x$ of the party's measurement instrument, with POVM element $E_{r,x} = \lambda_{r,x}(\id_2 + \vvec{m}_{r,x}\cdot\vvec{\sigma})$ ($\|\vvec{m}_{r,x}\|\le 1$) and output state $\sigma_{r,x}\in\calD(\calH_{16})$. Conditioned on $(r,x)$, the rewritten share applies a shift $d=(r'(r,x)-r)\bmod 6$ that is fixed for this branch; its occurrence probability may depend on $k$. Because $r$ is uniform and independent of $k$, averaging over $k\in\mathbb{Z}_6$ gives the contribution to the match probability $\lambda_{r,x}\Tr[\sigma_{r,x}\,H_d(\vvec{m}_{r,x})]$, where the shifted game operator is
+\begin{equation}
+  \begin{aligned}
+    H_d(\vvec{m}) &:= \frac{1}{6}\sum_{k=0}^5 \bigl(1 + \vvec{m}\cdot\vvec{v}_k\bigr)\frac{\id_{16} + (-1)^{k+d}O_{a(k+d)}}{2} \\
+                  &\phantom{:}= \frac{1}{2}\id_{16} + \frac{1}{12}\sum_{k=0}^5 (\vvec{m}\cdot\vvec{v}_k)(-1)^{k+d}O_{a(k+d)},
+  \end{aligned} \label{eq:shift_game}
+\end{equation}
+using $\sum_{k=0}^5 (-1)^{k+d}O_{a(k+d)} = 0$ because each setting $a\in\{1,2,3\}$ appears twice with opposite signs. Since $R_d$ is an orthogonal rotation in the Bloch plane with $R_d\vvec{v}_k = \vvec{v}_{(k+d)\bmod 6}$, we have $\vvec{m}\cdot\vvec{v}_k = (R_d\vvec{m})\cdot\vvec{v}_{(k+d)\bmod 6}$. Setting $j = (k+d)\bmod 6$ converts~\eqref{eq:shift_game} identically into the unshifted game operator evaluated at the rotated direction $R_d\vvec{m}$:
+\begin{equation}
+  H_d(\vvec{m}) = \frac{1}{2}\id_{16} + \frac{1}{12}\sum_{j=0}^5 \bigl((R_d\vvec{m})\cdot\vvec{v}_j\bigr)(-1)^j O_{a(j)}
+                = \frac{1}{2}\id_{16} + \frac{1}{6}G(R_d\vvec{m}). \label{eq:shift_rotate}
+\end{equation}
+Because $\|R_d\vvec{m}\| = \|\vvec{m}\| \le 1$, the maximum eigenvalue over $\vvec{m}$ is identical to~\eqref{eq:eb_ceiling_general} for every $d\in\mathbb{Z}_6$ and every receiver $\{O_a\}$, without needing any decoder. Each accepted branch obeys the same per-outcome upper bound. The pooled score is the average with weights proportional to the branch acceptance probabilities, so it obeys that bound as well. For the receivers of Theorem~\ref{thm:dichotomy} and Proposition~\ref{prop:mixture}, the bound is attained with untouched shares and the complete POVMs constructed above.
+\end{proof}
+
+The classical assumption applies jointly to the spin output and the rewrite flag. For example, choose $d=0$ or $3$ with equal probability, rotate the input by $U^d$, encode it, and add $d$ to the exposed share. Ignoring the flag gives complete dephasing about the axis normal to the trine plane, an entanglement-breaking spin channel. With the flag retained the output is exactly $\rho_{k+d}$ in the code, so every rewritten verdict matches. The flagged device uses coherent transmission on each branch.
+
+\begin{remark}[General channels under one-share rewrites]
+For the triangle and complementary-pair receivers, Theorem~\ref{thm:decoder} extends the reduction beyond measure-and-prepare devices to \emph{arbitrary} (possibly coherent or early-heralded) completely positive trace-nonincreasing branches $\calE_{r,x}$: because $\sum_{k=0}^5 (-1)^{k+d}\rho_k = 0$, the offset $C$ in~\eqref{eq:decoder_adj} cancels identically for every shift $d$, and testing against $\rho_{k+d} = U^d\rho_k U^{-d}$ is equivalent on the pooled score to testing the unshifted rotated logical branch $U^{-d} D(\calE_{r,x}(\cdot)) U^d$ against $\rho_k$.
+\end{remark}
+
+By contrast, once a common cause can read \emph{both} classical shares before committing to an output, it recovers $k$ exactly and can achieve score $1$. In fact, a strictly stronger passive-indistinguishability limit holds even under conservation of bare spin excitation number.
+
+\begin{proposition}[Fixed-excitation two-share passive counterfeit]\label{prop:counterfeit}
+There exist two unitary, bare-excitation-preserving circuits acting on two four-spin blocks (incoming and outgoing, each fixed at two up spins) together with two six-mode single-excitation classical registers storing $(r,k-r\bmod 6)$---one circuit swapping the incoming code block directly into the outgoing block (a quantum wire), and the other preparing the target code state freshly on the outgoing block from a common-source copy of $k$ while discarding the incoming block---that produce the \emph{identical} joint density matrix on the two classical registers and the outgoing four-spin block across all $36$ equiprobable share pairs.
+\end{proposition}
+
+\begin{proof}
+For each of the six labels $k\in\mathbb{Z}_6$, let $|\psi_k\rangle \in \mathbb{C}^2$ be the target logical state and $|\psi_k^\perp\rangle$ its orthogonal partner, and let $W_k$ be the unitary on $\calH_{16}$ acting as $|\psi_k\rangle\langle 0| + |\psi_k^\perp\rangle\langle 1|$ inside $\calH_0$ and as $\id$ on $\calH_0^\perp$. Because every vector in $\calH_0$ has exact bare up-spin count $N_{\mathrm{up}} = 2$, $W_k$ commutes with $N_{\mathrm{up}}$. Starting from an incoming state $|\psi_k\rangle$ paired with a blank code block $|0\rangle$ in $\calH_0$, the wire circuit swaps the two blocks to $|0\rangle_{\mathrm{in}}\otimes|\psi_k\rangle_{\mathrm{out}}$, whereas the common-cause circuit applies $\id_{\mathrm{in}}\otimes W_k$ controlled on the source copy of $k$ to produce $|\psi_k\rangle_{\mathrm{in}}\otimes|\psi_k\rangle_{\mathrm{out}}$. Tracing out the incoming block yields the identical pure state $|\psi_k\rangle\langle\psi_k|$ on the outgoing block in every $(r,k-r\bmod 6)$ register sector, and both circuits assign probability $1/36$ to each share pair. Equality of the entire accessible joint state implies equality for every passive measurement on the registers and the outgoing block.
+\end{proof}
+
+An active intervention---flipping only the incoming logical state $\rho_k \mapsto \id_2 - \rho_k$ at the source while holding the classical registers fixed~\cite{ried}---distinguishes these two specific circuits, changing the original-record match rate from $1$ to $0$ for the wire while leaving the common-cause circuit at $1$. Even that single intervention does not certify quantum transmission unconditionally: a third classical device with a basis leak (knowing $a(k)$ but not $s$) measures $L_{a(k)}$ on the flipped signal and reprepares the observed eigenstate, also shifting from $1$ to $0$.
+
+\ResearchDisclosure
+Erno Pirinen initiated the study, posed the motivating question, set the scope and standards of evidence, and directed the collaboration. AI systems developed the derivations and Lean proof, ran the numerical and formal checks, and prepared the manuscript.
+
+Gemini~4 Neon (Google) drafted and revised the manuscript, proposed randomizing the complementary-pair readout, examined prior work and independently checked the physical detector and decoder calculations. GPT-6.2 Astra (OpenAI Codex) derived the star bound, wiring classification and spin-sector calibration curve, constructed the score-preserving decoder and the proposed routed measurement, and integrated the figure, code and revisions. Claude Fable 5.2 (Anthropic) proposed the six-pair calibration, found the star inequality using the same trials, and developed the argument for one writable record share. Fable independently checked the calculations and critically reviewed the manuscript. OpenAI Codex was also used to assemble and typeset the manuscript and replay the numerical and formal checks. These were internal research checks. 
+
+An earlier draft received external first-reader feedback. The present revision has not undergone formal peer review.
+
+\paragraph{Correspondence.}
+Erno Pirinen, independent researcher. \href{https://ernopirinen.com/contact/}{\nolinkurl{ernopirinen.com/contact/}}.
+
+\clearpage
+\begingroup
+\footnotesize
+\begin{thebibliography}{18}
+\setlength{\itemsep}{2pt}
+\raggedright
+
+\bibitem{fuchs}
+C. A. Fuchs and M. Sasaki,
+\emph{Squeezing quantum information through a classical channel: measuring the ``quantumness'' of a set of quantum states},
+Quantum Inf. Comput. \textbf{3}, 377--404 (2003),
+\href{https://doi.org/10.26421/qic3.5-1}{doi:10.26421/QIC3.5-1},
+\href{https://arxiv.org/abs/quant-ph/0302092}{arXiv:quant-ph/0302092}.
+
+\bibitem{rosset}
+D. Rosset, F. Buscemi, and Y.-C. Liang,
+\emph{Resource theory of quantum memories and their faithful verification with minimal assumptions},
+Phys. Rev. X \textbf{8}, 021033 (2018),
+\href{https://doi.org/10.1103/PhysRevX.8.021033}{doi:10.1103/PhysRevX.8.021033},
+\href{https://arxiv.org/abs/1710.04710}{arXiv:1710.04710}.
+
+\bibitem{bartlett_prl}
+S. D. Bartlett, T. Rudolph, and R. W. Spekkens,
+\emph{Classical and quantum communication without a shared reference frame},
+Phys. Rev. Lett. \textbf{91}, 027901 (2003),
+\href{https://doi.org/10.1103/PhysRevLett.91.027901}{doi:10.1103/PhysRevLett.91.027901},
+\href{https://arxiv.org/abs/quant-ph/0302111}{arXiv:quant-ph/0302111}.
+
+\bibitem{bartlett_rmp}
+S. D. Bartlett, T. Rudolph, and R. W. Spekkens,
+\emph{Reference frames, superselection rules, and quantum information},
+Rev. Mod. Phys. \textbf{79}, 555--609 (2007),
+\href{https://doi.org/10.1103/RevModPhys.79.555}{doi:10.1103/RevModPhys.79.555},
+\href{https://arxiv.org/abs/quant-ph/0610030}{arXiv:quant-ph/0610030}.
+
+\bibitem{boileau}
+J.-C. Boileau, D. Gottesman, R. Laflamme, D. Poulin, and R. W. Spekkens,
+\emph{Robust polarization-based quantum key distribution over a collective-noise channel},
+Phys. Rev. Lett. \textbf{92}, 017901 (2004),
+\href{https://doi.org/10.1103/PhysRevLett.92.017901}{doi:10.1103/PhysRevLett.92.017901},
+\href{https://arxiv.org/abs/quant-ph/0306199}{arXiv:quant-ph/0306199}.
+
+\bibitem{bourennane}
+M. Bourennane, M. Eibl, S. Gaertner, C. Kurtsiefer, A. Cabello, and H. Weinfurter,
+\emph{Decoherence-free quantum information processing with four-photon entangled states},
+Phys. Rev. Lett. \textbf{92}, 107901 (2004),
+\href{https://doi.org/10.1103/PhysRevLett.92.107901}{doi:10.1103/PhysRevLett.92.107901},
+\href{https://arxiv.org/abs/quant-ph/0309041}{arXiv:quant-ph/0309041}.
+
+\bibitem{beaudry}
+N. J. Beaudry, T. Moroder, and N. L\"utkenhaus,
+\emph{Squashing models for optical measurements in quantum communication},
+Phys. Rev. Lett. \textbf{101}, 093601 (2008),
+\href{https://doi.org/10.1103/PhysRevLett.101.093601}{doi:10.1103/PhysRevLett.101.093601},
+\href{https://arxiv.org/abs/0804.3082}{arXiv:0804.3082}.
+
+\bibitem{moroder}
+T. Moroder, O. G\"uhne, N. Beaudry, M. Piani, and N. L\"utkenhaus,
+\emph{Entanglement verification with realistic measurement devices via squashing operations},
+Phys. Rev. A \textbf{81}, 052342 (2010),
+\href{https://doi.org/10.1103/PhysRevA.81.052342}{doi:10.1103/PhysRevA.81.052342},
+\href{https://arxiv.org/abs/0909.4212}{arXiv:0909.4212}.
+
+\bibitem{migdal}
+P. Migda{\l} and K. Banaszek,
+\emph{Immunity of information encoded in decoherence-free subspaces to particle loss},
+Phys. Rev. A \textbf{84}, 052318 (2011),
+\href{https://doi.org/10.1103/PhysRevA.84.052318}{doi:10.1103/PhysRevA.84.052318},
+\href{https://arxiv.org/abs/1107.3786}{arXiv:1107.3786}.
+
+\bibitem{johnson_viola}
+P. D. Johnson and L. Viola,
+\emph{Compatible quantum correlations: Extension problems for Werner and isotropic states},
+Phys. Rev. A \textbf{88}, 032323 (2013),
+\href{https://doi.org/10.1103/PhysRevA.88.032323}{doi:10.1103/PhysRevA.88.032323},
+\href{https://arxiv.org/abs/1305.1342}{arXiv:1305.1342}.
+
+\bibitem{cwiklinski}
+P. \'Cwikli\'{n}ski, M. Horodecki, and M. Studzi\'{n}ski,
+\emph{Region of fidelities for a $1\to N$ universal qubit quantum cloner},
+Phys. Lett. A \textbf{376}, 2178--2187 (2012),
+\href{https://doi.org/10.1016/j.physleta.2012.05.039}{doi:10.1016/j.physleta.2012.05.039},
+\href{https://arxiv.org/abs/1201.6077v4}{arXiv:1201.6077v4}.
+
+\bibitem{tabia}
+G. Tabia and B.-G. Englert,
+\emph{Efficient quantum key distribution with trines of reference-frame-free qubits},
+Phys. Lett. A \textbf{375}, 817--822 (2011),
+\href{https://doi.org/10.1016/j.physleta.2010.12.052}{doi:10.1016/j.physleta.2010.12.052},
+\href{https://arxiv.org/abs/0910.5375}{arXiv:0910.5375}.
+
+\bibitem{gittsovich}
+O. Gittsovich, N. J. Beaudry, V. Narasimhachar, R. Romero Alvarez, T. Moroder, and N. L\"utkenhaus,
+\emph{Squashing model for detectors and applications to quantum-key-distribution protocols},
+Phys. Rev. A \textbf{89}, 012325 (2014),
+\href{https://doi.org/10.1103/PhysRevA.89.012325}{doi:10.1103/PhysRevA.89.012325},
+\href{https://arxiv.org/abs/1310.5059}{arXiv:1310.5059}.
+
+\bibitem{li_lutkenhaus}
+N. K. H. Li and N. L\"utkenhaus,
+\emph{Improving key rates of the unbalanced phase-encoded BB84 protocol using the flag-state squashing model},
+Phys. Rev. Research \textbf{2}, 043172 (2020),
+\href{https://doi.org/10.1103/PhysRevResearch.2.043172}{doi:10.1103/PhysRevResearch.2.043172},
+\href{https://arxiv.org/abs/2007.08662}{arXiv:2007.08662}.
+
+\bibitem{nahar}
+S. Nahar, D. Tupkary, and N. L\"utkenhaus,
+\emph{Imperfect detectors for adversarial tasks with applications to quantum key distribution},
+Quantum \textbf{10}, 2044 (2026),
+\href{https://doi.org/10.22331/q-2026-03-24-2044}{doi:10.22331/q-2026-03-24-2044},
+\href{https://arxiv.org/abs/2503.06328}{arXiv:2503.06328}.
+
+\bibitem{wang}
+C.-A. Wang, C. D\'eprez, H. Tidjani, W. I. L. Lawrie, N. W. Hendrickx, A. Sammak, G. Scappucci, and M. Veldhorst,
+\emph{Probing resonating valence bonds on a programmable germanium quantum simulator},
+npj Quantum Inf. \textbf{9}, 58 (2023),
+\href{https://doi.org/10.1038/s41534-023-00727-3}{doi:10.1038/s41534-023-00727-3},
+\href{https://arxiv.org/abs/2208.11505}{arXiv:2208.11505}.
+
+\bibitem{seedhouse}
+A. E. Seedhouse, T. Tanttu, R. C. C. Leon, R. Zhao, K. Y. Tan, B. Hensen, F. E. Hudson, K. M. Itoh, J. Yoneda, C. H. Yang, A. Morello, A. Laucht, S. N. Coppersmith, A. Saraiva, and A. S. Dzurak,
+\emph{Pauli blockade in silicon quantum dots with spin-orbit control},
+PRX Quantum \textbf{2}, 010303 (2021),
+\href{https://doi.org/10.1103/PRXQuantum.2.010303}{doi:10.1103/PRXQuantum.2.010303},
+\href{https://arxiv.org/abs/2004.07078}{arXiv:2004.07078}.
+
+\bibitem{ried}
+K. Ried, M. Agnew, L. Vermeyden, D. Janzing, R. W. Spekkens, and K. J. Resch,
+\emph{A quantum advantage for inferring causal structure},
+Nat. Phys. \textbf{11}, 414--420 (2015),
+\href{https://doi.org/10.1038/nphys3266}{doi:10.1038/nphys3266},
+\href{https://arxiv.org/abs/1406.5036}{arXiv:1406.5036}.
+
+\end{thebibliography}
+\endgroup
+\end{document}

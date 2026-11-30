@@ -1,0 +1,67 @@
+\subsection{Same-data witness for a fixed star}\label{sec:star_check}
+
+If an apparatus can measure only the three pairs $\{12,13,14\}$ of a fixed star, it cannot estimate the full six-pair sum $J^2$ in~\eqref{eq:Jsq}. Those three settings still suffice to test classical replacement. Alongside the match probability $F$, write $q_a$ for the probability of a singlet on accepted trials at setting $a$. For uniform settings and fair signs, the mean $\bar q=(q_1+q_2+q_3)/3$ equals the pooled singlet probability when acceptance is decided before the setting is revealed.
+
+\begin{proposition}[Same-data star witness]\label{prop:star_witness}
+Let $T := S_{12} + S_{13} + S_{14}$ for the fixed star $\{12,13,14\}$. For every vector $\vvec{m}\in\mathbb{R}^3$ with $\|\vvec{m}\|\le 1$, the star score operator $G_{\mathrm{star}}(\vvec{m}) = -\sum_{a=1}^3 (\vvec{m}\cdot\vvec{n}_a)S_{1,a+1}$ satisfies the operator inequality on all of $\calH_{16}$:
+\begin{equation}
+  \frac{1}{2}\id_{16} + \frac{1}{6}G_{\mathrm{star}}(\vvec{m})
+  \preceq \frac{3}{4}\id_{16} + \frac{1}{12}T
+  = \id_{16} - \frac{1}{6}(Q_{12} + Q_{13} + Q_{14}). \label{eq:star_op_witness}
+\end{equation}
+With uniform settings and fair signs, every classical replacement that commits both its output and its acceptance flag before receiving either classical preparation label obeys the following bound, including on early-heralded trials:
+\begin{equation}
+  W := F + \frac{q_1 + q_2 + q_3}{6} = F + \frac{\bar{q}}{2} \le 1. \label{eq:star_record_witness}
+\end{equation}
+\end{proposition}
+
+\begin{proof}
+Multiplying~\eqref{eq:star_op_witness} by $12$ gives the equivalent positivity condition $3\id_{16} + T - 2G_{\mathrm{star}}(\vvec{m}) \succeq 0$, which commutes with $\vvec{J}$ and can be checked sector by sector. On $\calH_0$ ($j=0$), $T|_{\calH_0} = 0$ and $G_{\mathrm{star}}(\vvec{m})|_{\calH_0} = \tfrac{3}{2}\vvec{m}_\parallel\cdot\vvec{\sigma} \preceq \tfrac{3}{2}\id_2$, so $3\id + T - 2G_{\mathrm{star}} \succeq 0$. On $\calH_2$ ($j=2$), $T|_{\calH_2} = 3\id_5$ and $G_{\mathrm{star}}(\vvec{m})|_{\calH_2} = 0$, giving $6\id_5 \succeq 0$.
+
+For $j=1$ (and $j=2$), restrict to the four-dimensional single-excitation subspace $\mathcal{V}_1$ of~\eqref{eq:star_mat}. Write $c_a = \vvec{m}\cdot\vvec{n}_a$ and set $b_a := 1 + 2c_a$ for $a=1,2,3$. Because $\sum_{a=1}^3 c_a = 0$, $\sum_{a=1}^3 c_a^2 = \tfrac{3}{2}\|\vvec{m}_\parallel\|^2 \le \tfrac{3}{2}$, and $|c_a|\le 1$, we have
+\begin{equation}
+  \sum_{a=1}^3 b_a = 3, \qquad
+  \sum_{a=1}^3 b_a^2 = 3 + 4\sum_{a=1}^3 c_a^2 \le 9, \qquad
+  b_a \le 3 \quad (6 - b_a \ge 3 > 0). \label{eq:star_b_bounds}
+\end{equation}
+Direct evaluation on the ordered basis $\{|1000\rangle,|0100\rangle,|0010\rangle,|0001\rangle\}$ gives hub entry $3$, spoke entries $1 + 2c_a = b_a$, and leaf diagonal entries $3 + 2 - 2c_a = 6 - b_a$:
+\begin{equation}
+  \bigl(3\id_{16} + T - 2G_{\mathrm{star}}(\vvec{m})\bigr)\Big|_{\mathcal{V}_1} =
+  \begin{pmatrix}
+    3 & b_1 & b_2 & b_3 \\
+    b_1 & 6 - b_1 & 0 & 0 \\
+    b_2 & 0 & 6 - b_2 & 0 \\
+    b_3 & 0 & 0 & 6 - b_3
+  \end{pmatrix}. \label{eq:star_schur_mat}
+\end{equation}
+Since the leaf block $\mathrm{diag}(6-b_1,6-b_2,6-b_3) \succeq 3\id_3$ is strictly positive definite,~\eqref{eq:star_schur_mat} is positive semidefinite if and only if its scalar Schur complement at the hub is nonnegative. By~\eqref{eq:star_b_bounds},
+\begin{equation}
+  3 - \sum_{a=1}^3 \frac{b_a^2}{6 - b_a}
+  \ge 3 - \frac{1}{3}\sum_{a=1}^3 b_a^2
+  \ge 3 - \frac{9}{3} = 0. \label{eq:star_schur}
+\end{equation}
+This establishes~\eqref{eq:star_op_witness} on all of $\calH_{16}$, with the second equality following from $Q_{1,a+1} = (\id_{16} - S_{1,a+1})/2$.
+
+Now consider any accepted measure-and-prepare instrument with branches $(E_x,\sigma_x)$, where $E_x = \lambda_x(\id_2 + \vvec{m}_x\cdot\vvec{\sigma})$ and pooled acceptance $\eta = \sum_x \lambda_x > 0$. Because the source signs are fair, $\tfrac{1}{2}(\rho_{a,+}+\rho_{a,-}) = \tfrac{1}{2}\id_2$ independently of $a$, so the sign-averaged accepted output state is $\bar{\sigma} = \eta^{-1}\sum_x \lambda_x \sigma_x$ for every setting $a$ and $q_a = \Tr(\bar{\sigma} Q_{1,a+1})$. Taking the expectation of~\eqref{eq:star_op_witness} in each $\sigma_x$ and averaging with weights $\lambda_x/\eta$ yields $F \le 1 - (q_1+q_2+q_3)/6$, i.e.,~\eqref{eq:star_record_witness}.
+\end{proof}
+
+\begin{figure}[!htb]
+  \centering
+  \includegraphics[width=.94\linewidth]{star-data.pdf}
+  \caption{Classical limits for a star receiver. The horizontal line gives the unconditional ceiling $\alpha$. The sloping line bounds the match rate by $1-\bar q/2$ at mean singlet probability $\bar q$. A population point above either line rules out a classical replacement; empirical rates require an observed margin above the error-adjusted bound together with finite-sample statistical uncertainty. Open circles mark two attainable classical scores. The two lines give an outer bound on the attainable region.}
+  \label{fig:stardata}
+\end{figure}
+
+Under uniform settings, $W$ is the expectation of the bounded single-trial score $Y = \mathbf{1}[\mathrm{match}] + \tfrac{1}{2}\mathbf{1}[\mathrm{singlet}] \in \{0,\tfrac{1}{2},1,\tfrac{3}{2}\}$, estimated on accepted trials by $\widehat{W}=(N_{\mathrm{match}}+N_{\mathrm{singlet}}/2)/N_{\mathrm{acc}}$ from the two pooled counts on those same trials. Because $T|_{\calH_0} = 0$, every code-space output satisfies $q_1+q_2+q_3 = 3/2$ ($\bar{q} = 1/2$), reducing~\eqref{eq:star_record_witness} to $F \le 3/4$; an ideal code-space trine intercept saturates this bound at $(\bar{q},F) = (1/2,3/4)$, whereas faithful transmission achieves $(1/2,1)$. By contrast, the optimal spin-$1$ star replacement attaining $F = \alpha \approx 78.102344\%$ suppresses the mean singlet probability to $\bar{q}=5/12-\sqrt{33}/132\approx0.373147$ ($q_1+q_2+q_3 \approx 1.119442$), exposing the difference from the code-space marginal in the same observations. As illustrated in Figure~\ref{fig:stardata}, $F \le \min(\alpha,\,1 - \bar{q}/2)$ is an upper bound. Equality of the sloping bound is attained at $\bar q=1/2$. We do not assert pointwise optimality at other marginals. Its sensitivity to imperfect physical effects is bounded in Section~\ref{sec:perturbation} below.
+
+The classical sign label must also stay hidden. If it leaks while the axis stays secret, a replacement can accept every trial. For a positive sign it measures the trine and sends a singlet on the indicated star pair, with the other two spins down. The trine identifies the correct axis with probability $2/3$ and a different axis gives singlet probability $1/4$, so the pooled positive-sign singlet rate is $3/4$. For a negative sign it sends a fully symmetric state, with singlet rate zero. This classical strategy reaches $F=7/8$, $\bar q=3/8$ and $W=17/16$.
+
+\paragraph{A finite-sample test.}
+Choose the accepted-trial target $n$ before scoring and draw each pair of classical labels freshly and uniformly conditional on the history. Conditional on the past, the replacement can learn about the current labels from its trusted quantum input. It must commit its output and flag before either classical label is disclosed. Apply the full-space calibration bound on each attempted trial. For ideal source preparations, set $b=1+3\bar\varepsilon/2$, or use the tighter null bound from~\eqref{eq:star_detector_bound} when its conditions hold. With source error, a bound on the conditional accepted mean follows from~\eqref{eq:source_star_bound} if a positive lower bound on actual acceptance is certified for each history. Use that corrected ceiling as $b$ in the test. Under classical replacement, the conditional mean of $Y$ on an accepted trial is at most $b$, even if the device adapts its measure-and-prepare strategy to the past. If the run reaches the $n$th acceptance, report its mean $\widehat W_n$. For $x>0$,
+\[
+  \Prb_{\mathrm{EB}}\!\left(\text{reach $n$ acceptances and }\widehat W_n\ge b+x\right)
+  \le \exp(-8 n x^2/9).
+\]
+An attempt cap is allowed, with no verdict if the run falls short of $n$. The probability bound concerns the joint event displayed above. To see it, let $A_i$ indicate acceptance on attempt $i$ and put $A_iY_i=0$ on rejected attempts. For fixed $\lambda>0$, Hoeffding's bounded-variable exponential-moment inequality makes
+$\exp(\lambda\sum_{i\le t} A_i(Y_i-b)-(9/32)\lambda^2\sum_{i\le t}A_i)$
+a nonnegative supermartingale over attempts. Stopping at the $n$th acceptance and choosing $\lambda=16x/9$ gives the bound. Prespecify whether to use the match-only or same-data test. If either test can trigger rejection, allocate the error budget across both. For estimated calibration, freeze the bound before scoring and require a confidence guarantee that it holds throughout scoring. Add its failure probability to the allocated test levels.

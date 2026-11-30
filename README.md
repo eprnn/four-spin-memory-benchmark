@@ -1,4 +1,12 @@
-# Four-spin quantum memory benchmark
+# Star and Triangle Pairing Readouts for a Four-Spin Decoherence-Free Memory Benchmark
+
+<!-- manuscript-edition:start -->
+**Edition v1.2.1.** The first-page AI disclosure notice now aligns with the abstract. The scientific content is unchanged.
+
+[Current PDF](four-spin-memory-benchmark.pdf) · [Editable source](editions/v1.2.1/main.tex) · [Reproduction guide](editions/v1.2.1/README.md)
+
+[GitHub release](https://github.com/eprnn/four-spin-memory-benchmark/releases/tag/v1.2.1) · [alphaXiv](https://www.alphaxiv.org/abs/2611.four-spin-memory-benchmarkv2) · [Earlier edition](https://github.com/eprnn/four-spin-memory-benchmark/releases/tag/v1.2.0)
+<!-- manuscript-edition:end -->
 
 Verification code for *Star and Triangle Pairing Readouts for a Four-Spin Decoherence-Free Memory Benchmark*, a research manuscript by Erno Pirinen.
 
