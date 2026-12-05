@@ -12,10 +12,6 @@ Verification code for *Star and Triangle Pairing Readouts for a Four-Spin Decohe
 
 Two ways of measuring pairs of spins agree on every valid encoded input. They give different upper bounds on the score of a classical device that measures its input and prepares a replacement state. When the measured pairs form a triangle, the optimal score is 75%. When all three pairs share a spin (a star), it is approximately 78.10%. These are theoretical bounds. The example trial counts are synthetic.
 
-![Two-panel comic strip titled "Alice, Bob & Friends: Four-Spin Memory Benchmark": Panel 1 (TRIANGLE READOUT) shows Alice beside a four-spin diagram with three measured pairs in a triangle and spectator spin 4 while Mallory pushes a classical measure-and-prepare box into a red MAX SCORE = 75% barrier; Panel 2 (STAR READOUT) shows the four spins measured in a star sharing spin 1 as Mallory smirks at a gauge reaching approx 78.10% while Victor holds a certified checkmark clipboard noting the theoretical bounds.](comic/four-spin-memory-benchmark.png)
-
-*AI-generated illustration of the result (not part of the paper) — see [Edition v1.2.1](https://github.com/eprnn/four-spin-memory-benchmark/releases/tag/v1.2.1) and [Zenodo](https://doi.org/10.5281/zenodo.24696005).*
-
 ## Manuscript and release files
 
 - [Preprint PDF](four-spin-memory-benchmark.pdf)
