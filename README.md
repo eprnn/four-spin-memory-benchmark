@@ -1,9 +1,19 @@
 # Star and Triangle Pairing Readouts for a Four-Spin Decoherence-Free Memory Benchmark
 
+## Revised preprint · 12 December 2026
+
+This preprint updates the layout, AI contributions and verification statement. It has not been peer reviewed.
+
+**Star and Triangle Pairing Readouts for a Four-Spin Decoherence-Free Memory Benchmark** · v1.2.2
+
+[PDF](editions/v1.2.2/main.pdf) · [Source](editions/v1.2.2/paper-source.zip) · [Changes](editions/v1.2.2/EDITION-NOTES.md) · [GitHub release](https://github.com/eprnn/four-spin-memory-benchmark/releases/tag/v1.2.2) · [Paper page](https://ernopirinen.com/research/four-spin-memory-benchmark/)
+
+## Research and earlier materials
+
 <!-- manuscript-edition:start -->
 **Edition v1.2.1.** The first-page AI disclosure notice now aligns with the abstract. The scientific content is unchanged.
 
-[Current PDF](four-spin-memory-benchmark.pdf) · [Editable source](editions/v1.2.1/main.tex) · [Reproduction guide](editions/v1.2.1/README.md)
+[Previous PDF](four-spin-memory-benchmark.pdf) · [Editable source](editions/v1.2.1/main.tex) · [Reproduction guide](editions/v1.2.1/README.md)
 
 [GitHub release](https://github.com/eprnn/four-spin-memory-benchmark/releases/tag/v1.2.1) · [alphaXiv](https://www.alphaxiv.org/abs/2611.four-spin-memory-benchmarkv2) · [Earlier edition](https://github.com/eprnn/four-spin-memory-benchmark/releases/tag/v1.2.0) · [Zenodo](https://doi.org/10.5281/zenodo.24696005)
 <!-- manuscript-edition:end -->

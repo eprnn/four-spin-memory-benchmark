@@ -1,0 +1,3 @@
+# Star and Triangle Pairing Readouts for a Four-Spin Decoherence-Free Memory Benchmark
+
+Edition v1.2.2 (11 December 2026). The manuscript has been reformatted to the current reading layout, and its AI Use Disclosure and verification-status statement have been organized to identify the responsible human author, model contributions, and scope of review. The scientific text, original figures, references and stated limits are unchanged. Previous edition: v1.2.1; [earlier public release](https://github.com/eprnn/four-spin-memory-benchmark/releases/tag/v1.2.1). No new numerical or formal verification of the scientific claims is asserted by this edition.

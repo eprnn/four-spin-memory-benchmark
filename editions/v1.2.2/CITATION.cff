@@ -1,0 +1,17 @@
+cff-version: 1.2.0
+message: "To cite the manuscript, use the preferred citation."
+title: "Star and Triangle Pairing Readouts for a Four-Spin Decoherence-Free Memory Benchmark"
+type: software
+authors:
+  - family-names: Pirinen
+    given-names: Erno
+    orcid: "https://orcid.org/0009-0006-7538-4661"
+version: "1.2.2"
+preferred-citation:
+  type: generic
+  title: "Star and Triangle Pairing Readouts for a Four-Spin Decoherence-Free Memory Benchmark"
+  authors:
+    - family-names: Pirinen
+      given-names: Erno
+      orcid: "https://orcid.org/0009-0006-7538-4661"
+  version: "1.2.2"
